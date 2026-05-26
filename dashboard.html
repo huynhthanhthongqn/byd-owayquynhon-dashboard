@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BYD Oway Quy Nhơn — Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg:#0d0d0d;--card:#161616;--card2:#1e1e1e;--border:#2a2a2a;
+    --red:#e60012;--text:#f0f0f0;--sub:#888;--green:#00c17c;
+    --orange:#f39c12;--blue:#3498db;--purple:#9b59b6;--teal:#1abc9c;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;font-size:14px}
+  .header{background:#111;border-bottom:2px solid var(--red);padding:12px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+  .header-left{display:flex;align-items:center;gap:14px}
+  .logo-badge{background:var(--red);color:#fff;font-weight:800;font-size:18px;letter-spacing:3px;padding:6px 14px;border-radius:4px}
+  .header-title{font-size:15px;font-weight:600;color:#fff}
+  .header-sub{font-size:11px;color:var(--sub);margin-top:2px}
+  .header-right{display:flex;align-items:center;gap:14px}
+  .live-dot{width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse 2s infinite;display:inline-block;margin-right:6px}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  .last-update{font-size:11px;color:var(--sub)}
+  /* LANG SWITCH */
+  .lang-switch{display:flex;gap:3px;background:#1a1a1a;border-radius:20px;padding:3px;border:1px solid var(--border)}
+  .lang-btn{padding:4px 12px;border-radius:16px;border:none;background:transparent;color:var(--sub);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s}
+  .lang-btn.active{background:var(--red);color:#fff}
+  .lang-btn:hover:not(.active){color:var(--text)}
+  /* FILTER */
+  .filter-bar{background:#111;border-bottom:1px solid var(--border);padding:10px 28px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .filter-label{font-size:12px;color:var(--sub);margin-right:4px}
+  .filter-btn{padding:5px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--sub);font-size:12px;cursor:pointer;transition:all .2s}
+  .filter-btn:hover{border-color:var(--red);color:var(--text)}
+  .filter-btn.active{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+  .filter-sep{width:1px;height:20px;background:var(--border);margin:0 4px}
+  /* LAYOUT */
+  .main{padding:20px 28px;max-width:1600px;margin:0 auto}
+  .grid-6{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:20px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+  .grid-32{display:grid;grid-template-columns:3fr 2fr;gap:14px;margin-bottom:20px}
+  .grid-23{display:grid;grid-template-columns:2fr 3fr;gap:14px;margin-bottom:20px}
+  @media(max-width:1200px){.grid-6{grid-template-columns:repeat(3,1fr)}.grid-32,.grid-23{grid-template-columns:1fr}.grid-3{grid-template-columns:1fr 1fr}}
+  @media(max-width:700px){.grid-6,.grid-3{grid-template-columns:1fr 1fr}.grid-2{grid-template-columns:1fr}.main{padding:14px}}
+  /* CARD */
+  .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px}
+  .card-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--sub);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .badge{font-size:10px;padding:2px 8px;border-radius:10px;background:var(--card2);color:var(--sub);border:1px solid var(--border);text-transform:none;letter-spacing:0;white-space:nowrap}
+  /* KPI */
+  .kpi-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px;position:relative;overflow:hidden}
+  .kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent,var(--red))}
+  .kpi-icon{width:32px;height:32px;border-radius:8px;background:color-mix(in srgb,var(--accent,var(--red)) 15%,transparent);display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:10px}
+  .kpi-value{font-size:30px;font-weight:800;color:#fff;line-height:1}
+  .kpi-label{font-size:11px;color:var(--sub);margin-top:5px}
+  .kpi-delta{font-size:11px;margin-top:6px;display:flex;align-items:center;gap:4px}
+  .kpi-delta.up{color:var(--green)}.kpi-delta.neutral{color:var(--sub)}.kpi-delta.warn{color:var(--orange)}
+  /* FUNNEL */
+  .funnel-wrap{display:flex;flex-direction:column;gap:6px}
+  .funnel-row{display:flex;align-items:center;gap:12px;padding:9px 14px;border-radius:8px;background:var(--card2);border:1px solid var(--border);transition:border-color .2s}
+  .funnel-row:hover{border-color:var(--red)}
+  .funnel-stage{font-size:12px;color:var(--sub);width:130px;flex-shrink:0}
+  .funnel-bar-wrap{flex:1;height:16px;background:#111;border-radius:4px;overflow:hidden}
+  .funnel-bar{height:100%;border-radius:4px;transition:width .5s ease}
+  .funnel-count{font-size:16px;font-weight:700;width:50px;text-align:right;flex-shrink:0}
+  .funnel-pct{font-size:11px;color:var(--sub);width:42px;text-align:right;flex-shrink:0}
+  .funnel-arrow{color:var(--border);font-size:11px;text-align:center;padding:1px 0}
+  /* CONVERSION TABLE */
+  .conv-table{width:100%;border-collapse:collapse;font-size:12px}
+  .conv-table th{background:#111;color:var(--sub);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;padding:8px 10px;text-align:left;border-bottom:1px solid var(--border)}
+  .conv-table td{padding:9px 10px;border-bottom:1px solid #1a1a1a}
+  .conv-table tr:hover td{background:var(--card2)}
+  .rate-bar-wrap{width:80px;height:6px;background:#111;border-radius:3px;display:inline-block;vertical-align:middle;margin-right:6px}
+  .rate-bar-fill{height:100%;border-radius:3px}
+  /* TABLE */
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  thead th{background:#111;color:var(--sub);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;padding:9px 12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+  tbody tr{border-bottom:1px solid #1a1a1a;transition:background .15s}
+  tbody tr:hover{background:var(--card2)}
+  tbody td{padding:10px 12px;color:var(--text)}
+  tbody td.muted{color:var(--sub)}
+  .tag{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:12px;font-size:11px;font-weight:600}
+  .tag-kho{background:rgba(0,193,124,.15);color:var(--green);border:1px solid rgba(0,193,124,.3)}
+  .tag-book{background:rgba(230,0,18,.12);color:var(--red);border:1px solid rgba(230,0,18,.3)}
+  .tag-wait{background:rgba(52,152,219,.12);color:var(--blue);border:1px solid rgba(52,152,219,.3)}
+  .age-ok{color:var(--green);font-weight:600}.age-warn{color:var(--orange);font-weight:600}.age-high{color:var(--red);font-weight:600}
+  /* SP TABLE */
+  .sp-header,.sp-item{display:grid;grid-template-columns:150px 1fr 58px 58px 58px 68px;gap:10px;align-items:center}
+  .sp-header{padding:4px 14px 8px;font-size:10px;color:var(--sub);text-transform:uppercase;letter-spacing:.8px}
+  .sp-item{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:6px}
+  .sp-name{font-size:12px;font-weight:600;color:#fff;line-height:1.3}
+  .sp-sub{font-size:10px;color:var(--sub);font-weight:400}
+  .sp-bar-wrap{height:6px;background:#111;border-radius:3px;overflow:hidden;margin-top:4px}
+  .sp-bar{height:100%;border-radius:3px;background:var(--red)}
+  .sp-num{font-size:13px;font-weight:700;text-align:center}
+  /* PROVINCE */
+  .prov-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #1a1a1a}
+  .prov-row:last-child{border-bottom:none}
+  .prov-name{width:130px;font-size:12px;color:var(--text);flex-shrink:0}
+  .prov-bar-wrap{flex:1;height:10px;background:#111;border-radius:5px;overflow:hidden}
+  .prov-bar{height:100%;border-radius:5px;transition:width .5s}
+  .prov-cnt{font-size:13px;font-weight:700;width:28px;text-align:right;flex-shrink:0}
+  .prov-pct{font-size:11px;color:var(--sub);width:36px;text-align:right;flex-shrink:0}
+  /* MODEL LEGEND */
+  .model-legend{display:flex;flex-direction:column;gap:8px}
+  .model-row{display:flex;align-items:center;gap:10px}
+  .model-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+  .model-name{flex:1;font-size:12px}
+  .model-bar-w{width:60px;height:5px;background:#111;border-radius:3px}
+  .model-bar-f{height:100%;border-radius:3px}
+  .model-cnt{font-size:13px;font-weight:700;min-width:24px;text-align:right}
+  /* DEPOSIT LIST */
+  .dep-item{padding:10px 14px;border-radius:8px;background:var(--card2);border:1px solid var(--border);display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:6px;transition:border-color .2s}
+  .dep-item:hover{border-color:rgba(230,0,18,.4)}
+  .dep-model{font-size:13px;font-weight:600}
+  .dep-sp{font-size:11px;color:var(--sub);margin-top:2px}
+  .dep-date{font-size:11px;color:var(--sub);text-align:right}
+  .dep-days{font-size:12px;font-weight:700;text-align:right;margin-top:2px}
+  .no-frame{color:var(--orange);font-size:10px;margin-top:3px}
+  /* SECTION DIVIDER */
+  .section-divider{display:flex;align-items:center;gap:12px;margin:8px 0 16px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--sub)}
+  .section-divider::before{content:'';display:block;width:3px;height:16px;background:var(--red);border-radius:2px;flex-shrink:0}
+  ::-webkit-scrollbar{width:6px;height:6px}
+  ::-webkit-scrollbar-track{background:#111}
+  ::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="logo-badge">BYD</div>
+    <div>
+      <div class="header-title">OWAY QUY NHƠN — Sales Dashboard</div>
+      <div class="header-sub" id="hdr-sub"></div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="lang-switch">
+      <button class="lang-btn active" id="lang-vi" onclick="setLang('vi')">🇻🇳 VI</button>
+      <button class="lang-btn" id="lang-en" onclick="setLang('en')">🇺🇸 EN</button>
+    </div>
+    <div class="last-update"><span class="live-dot"></span><span id="hdr-updated"></span></div>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar" id="filter-bar"></div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <div class="section-divider" id="sec-overview"></div>
+  <div class="grid-6">
+    <div class="kpi-card" style="--accent:#e60012">
+      <div class="kpi-icon">📋</div>
+      <div class="kpi-value" id="kpi-pipeline">1,461</div>
+      <div class="kpi-label" id="kpi1-label"></div>
+      <div class="kpi-delta neutral" id="kpi1-sub"></div>
+    </div>
+    <div class="kpi-card" style="--accent:#f39c12">
+      <div class="kpi-icon">🔖</div>
+      <div class="kpi-value" id="kpi-deposit-total">44</div>
+      <div class="kpi-label" id="kpi2-label"></div>
+      <div class="kpi-delta neutral" id="kpi-deposit-sub"></div>
+    </div>
+    <div class="kpi-card" style="--accent:#e67e22">
+      <div class="kpi-icon">⏳</div>
+      <div class="kpi-value" id="kpi-coc-wait">13</div>
+      <div class="kpi-label" id="kpi3-label"></div>
+      <div class="kpi-delta warn" id="kpi-coc-wait-sub"></div>
+    </div>
+    <div class="kpi-card" style="--accent:#3498db">
+      <div class="kpi-icon">📄</div>
+      <div class="kpi-value" id="kpi-invoice">29</div>
+      <div class="kpi-label" id="kpi4-label"></div>
+      <div class="kpi-delta up" id="kpi-invoice-sub"></div>
+    </div>
+    <div class="kpi-card" style="--accent:#00c17c">
+      <div class="kpi-icon">🚗</div>
+      <div class="kpi-value">8</div>
+      <div class="kpi-label" id="kpi5-label"></div>
+      <div class="kpi-delta neutral" id="kpi5-sub"></div>
+    </div>
+    <div class="kpi-card" style="--accent:#9b59b6">
+      <div class="kpi-icon">👥</div>
+      <div class="kpi-value">7</div>
+      <div class="kpi-label" id="kpi6-label"></div>
+      <div class="kpi-delta neutral" id="kpi6-sub"></div>
+    </div>
+  </div>
+
+  <div class="section-divider" id="sec-pipeline"></div>
+  <div class="grid-32">
+    <div class="card" id="funnel-card"></div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card">
+        <div class="card-title" id="monthly-title"></div>
+        <div style="position:relative;height:160px"><canvas id="chartMonthly"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title" id="conv-title"></div>
+        <table class="conv-table">
+          <thead><tr>
+            <th id="conv-th-month"></th>
+            <th id="conv-th-test"></th>
+            <th id="conv-th-inv"></th>
+            <th id="conv-th-rate"></th>
+            <th></th>
+          </tr></thead>
+          <tbody id="conv-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider" id="sec-sp"></div>
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-title"><span id="sp-title"></span><span class="badge" id="sp-period-badge"></span></div>
+    <div class="sp-header" id="sp-header"></div>
+    <div id="sp-table"></div>
+  </div>
+
+  <div class="section-divider" id="sec-inventory"></div>
+  <div class="grid-23">
+    <div class="card">
+      <div class="card-title"><span id="inv-model-title"></span><span class="badge" id="model-badge"></span></div>
+      <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+        <div style="width:170px;height:170px;flex-shrink:0;position:relative"><canvas id="chartModel"></canvas></div>
+        <div class="model-legend" id="model-legend" style="flex:1;min-width:140px"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span id="inv-kho-title"></span><span class="badge">25/05/2026</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr id="kho-thead"></tr></thead>
+          <tbody id="kho-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider" id="sec-province"></div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title"><span id="prov-list-title"></span><span class="badge" id="prov-badge"></span></div>
+      <div id="province-list"></div>
+    </div>
+    <div class="card">
+      <div class="card-title" id="prov-chart-title"></div>
+      <div style="position:relative;height:260px"><canvas id="chartProvince"></canvas></div>
+    </div>
+  </div>
+
+  <div class="section-divider" id="sec-deposits"></div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">
+        <span id="dep-title"></span>
+        <span class="badge" id="dep-badge" style="background:rgba(230,115,0,.15);color:#f39c12;border-color:rgba(243,156,18,.3)"></span>
+      </div>
+      <div id="deposit-list"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span id="sp-chart-title"></span><span class="badge" id="sp-chart-badge"></span></div>
+      <div style="position:relative;height:280px"><canvas id="chartSP"></canvas></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// i18n
+// ═══════════════════════════════════════════════
+let LANG = 'vi';
+const T = {
+  vi: {
+    hdrSub:       'Nguồn: 25.05 OQN 2026.xlsx',
+    hdrUpdated:   'Cập nhật: 25/05/2026',
+    filterLabel:  'Lọc theo tháng:',
+    filterAll:    'Tất cả',
+    filterMonths: {'2025-11':'T11/2025','2025-12':'T12/2025','2026-01':'T01/2026','2026-02':'T02/2026','2026-03':'T03/2026','2026-04':'T04/2026','2026-05':'T05/2026 ●'},
+    mShort:       {'all':'Tất cả','2025-11':'T11/25','2025-12':'T12/25','2026-01':'T01/26','2026-02':'T02/26','2026-03':'T03/26','2026-04':'T04/26','2026-05':'T05/26'},
+    chartMonths:  ['T12/25','T01/26','T02/26','T03/26','T04/26','T05/26'],
+    secOverview:  'Tổng quan',
+    secPipeline:  'Pipeline bán hàng',
+    secSP:        'Hiệu suất tư vấn bán hàng',
+    secInventory: 'Kho xe & Doanh số theo dòng xe',
+    secProvince:  'Phân tích theo tỉnh thành',
+    secDeposits:  'Đơn cọc chờ & So sánh NVKD',
+    kpi1Label:    'Tổng khách trong pipeline',
+    kpi1Sub:      'Lead + Lái thử + Đơn cọc',
+    kpi2Label:    'Tổng đơn đặt cọc',
+    kpi2Sub:      'Theo Ngày Đặt cọc',
+    kpi2SubM:     m => 'Đặt cọc trong ' + m,
+    kpi3Label:    'Đơn cọc chờ số khung',
+    kpi3Warn:     '⚠ Chưa được phân bổ VIN',
+    kpi3Ok:       '✓ Tất cả đã có số khung',
+    kpi4Label:    'Xe đã xuất hóa đơn / Giao',
+    kpi4LabelM:   'Xe bán trong tháng',
+    kpi4Sub:      '↑ Tổng T12/2025–T05/2026',
+    kpi4SubM:     m => '📅 ' + m,
+    kpi5Label:    'Xe sẵn kho Showroom',
+    kpi5Sub:      '5 xe đã Booking',
+    kpi6Label:    'Tư vấn bán hàng',
+    kpi6Sub:      'TB chuyển đổi: 2.0%',
+    funnelTitle:  'Phễu bán hàng (Trạng thái hiện tại)',
+    funnelSnap:   'Snapshot 25/05/2026',
+    stageConsult: '📣 Đang tư vấn',
+    stageTest:    '🚙 Lái thử',
+    stageDeposit: '🔖 Đặt cọc',
+    stageInvoice: '📋 Hóa đơn',
+    stageDlv:     '✅ Đã giao xe',
+    stageRefund:  '↩ Hoàn cọc',
+    arrow1:       '↓ 53.5% chuyển sang Lái thử',
+    arrow2:       '↓ 1.4% chuyển sang Đặt cọc',
+    arrow3:       '↓ Phân bổ số khung → Hóa đơn',
+    arrow4:       '↓',
+    monthlyTitle: 'Doanh số xe theo tháng (Hóa đơn + Giao)',
+    chartCar:     'Xe bán',
+    chartCarTip:  v => ` ${v} xe`,
+    convTitle:    'Tỷ lệ chuyển đổi Lái thử → Hóa đơn theo tháng',
+    convMonth:    'Tháng', convTest: 'Lái thử', convInv: 'Hóa đơn', convRate: 'Tỷ lệ',
+    convCur:      '<span style="color:#f39c12;font-size:9px">●hiện tại</span>',
+    convPart:     '<span style="color:#555;font-size:9px">*thiếu data</span>',
+    spTitle:      'Bảng hiệu suất từng NVKD',
+    spAllTime:    'Tất cả thời gian',
+    spColName:    'Tên NVKD', spColPipe: 'Pipeline hiện tại',
+    spColLead:    'Lead', spColWait: 'Cọc chờ', spColSold: 'Đã bán', spColRate: 'Tỷ lệ',
+    spInfo:       (t,lt,cc) => `${t} KH / ${lt} lái thử / ${cc} cọc chờ`,
+    invModel:     'Doanh số theo dòng xe',
+    invKho:       'Kho xe tại Showroom',
+    colModel:     'Dòng xe', colVariant: 'Variant', colColor: 'Màu',
+    colVIN:       'VIN', colAge: 'Tồn kho', colStatus: 'Trạng thái',
+    tagAvail:     '● Sẵn kho', tagBooked: '● Booking', tagWaitVIN: 'Chờ VIN',
+    days:         d => d + ' ngày', estDate: 'Dự kiến 29/05',
+    provTitle:    'Xe đã bán phân theo Tỉnh thành',
+    provBadge:    '29 xe tổng',
+    provChart:    'Biểu đồ dòng xe theo tỉnh',
+    provMap:      {'Không ghi nhận':'Không ghi nhận'},
+    depTitle:     'Đơn cọc đang chờ phân bổ số khung',
+    depBadge:     '13 đơn',
+    depNoVIN:     '⚠ Chưa có số khung',
+    depToday:     'Hôm nay', depDays: d => '+' + d + ' ngày',
+    spChartTitle: 'So sánh hiệu suất NVKD',
+    chartSold:    'Đã bán', chartTest: 'Lái thử',
+  },
+  en: {
+    hdrSub:       'Source: 25.05 OQN 2026.xlsx',
+    hdrUpdated:   'Updated: 25/05/2026',
+    filterLabel:  'Filter by month:',
+    filterAll:    'All',
+    filterMonths: {'2025-11':'Nov/2025','2025-12':'Dec/2025','2026-01':'Jan/2026','2026-02':'Feb/2026','2026-03':'Mar/2026','2026-04':'Apr/2026','2026-05':'May/2026 ●'},
+    mShort:       {'all':'All','2025-11':'Nov/25','2025-12':'Dec/25','2026-01':'Jan/26','2026-02':'Feb/26','2026-03':'Mar/26','2026-04':'Apr/26','2026-05':'May/26'},
+    chartMonths:  ['Dec/25','Jan/26','Feb/26','Mar/26','Apr/26','May/26'],
+    secOverview:  'Overview',
+    secPipeline:  'Sales Pipeline',
+    secSP:        'Salesperson Performance',
+    secInventory: 'Inventory & Sales by Model',
+    secProvince:  'Province Analysis',
+    secDeposits:  'Pending Deposits & SP Comparison',
+    kpi1Label:    'Total Pipeline Customers',
+    kpi1Sub:      'Lead + Test Drive + Deposit',
+    kpi2Label:    'Total Deposit Orders',
+    kpi2Sub:      'By Deposit Date',
+    kpi2SubM:     m => 'Deposits in ' + m,
+    kpi3Label:    'Deposits Awaiting VIN',
+    kpi3Warn:     '⚠ VIN Not Yet Assigned',
+    kpi3Ok:       '✓ All VINs Assigned',
+    kpi4Label:    'Cars Invoiced / Delivered',
+    kpi4LabelM:   'Cars Sold This Month',
+    kpi4Sub:      '↑ Total Dec/2025–May/2026',
+    kpi4SubM:     m => '📅 ' + m,
+    kpi5Label:    'Cars in Showroom',
+    kpi5Sub:      '5 cars Booked',
+    kpi6Label:    'Sales Consultants',
+    kpi6Sub:      'Avg. conversion: 2.0%',
+    funnelTitle:  'Sales Funnel (Current Status)',
+    funnelSnap:   'Snapshot 25/05/2026',
+    stageConsult: '📣 Consulting',
+    stageTest:    '🚙 Test Drive',
+    stageDeposit: '🔖 Deposit',
+    stageInvoice: '📋 Invoice',
+    stageDlv:     '✅ Delivered',
+    stageRefund:  '↩ Refunded',
+    arrow1:       '↓ 53.5% moved to Test Drive',
+    arrow2:       '↓ 1.4% moved to Deposit',
+    arrow3:       '↓ VIN Assigned → Invoice',
+    arrow4:       '↓',
+    monthlyTitle: 'Monthly Car Sales (Invoice + Delivered)',
+    chartCar:     'Cars',
+    chartCarTip:  v => ` ${v} cars`,
+    convTitle:    'Monthly Test Drive → Invoice Conversion Rate',
+    convMonth:    'Month', convTest: 'Test Drive', convInv: 'Invoice', convRate: 'Rate',
+    convCur:      '<span style="color:#f39c12;font-size:9px">●current</span>',
+    convPart:     '<span style="color:#555;font-size:9px">*partial data</span>',
+    spTitle:      'Salesperson Performance Table',
+    spAllTime:    'All Time',
+    spColName:    'Salesperson', spColPipe: 'Current Pipeline',
+    spColLead:    'Lead', spColWait: 'Pending', spColSold: 'Sold', spColRate: 'Rate',
+    spInfo:       (t,lt,cc) => `${t} leads / ${lt} test drives / ${cc} pending`,
+    invModel:     'Sales by Model',
+    invKho:       'Showroom Inventory',
+    colModel:     'Model', colVariant: 'Variant', colColor: 'Color',
+    colVIN:       'VIN', colAge:   'In Stock', colStatus: 'Status',
+    tagAvail:     '● Available', tagBooked: '● Booked', tagWaitVIN: 'Pending VIN',
+    days:         d => d + ' days', estDate: 'Est. 29/05',
+    provTitle:    'Cars Sold by Province',
+    provBadge:    '29 cars total',
+    provChart:    'Model by Province',
+    provMap:      {'Không ghi nhận':'Not Recorded'},
+    depTitle:     'Deposits Awaiting VIN Assignment',
+    depBadge:     '13 orders',
+    depNoVIN:     '⚠ No VIN Assigned',
+    depToday:     'Today', depDays: d => '+' + d + ' days',
+    spChartTitle: 'SP Performance Comparison',
+    chartSold:    'Sold', chartTest: 'Test Drive',
+  }
+};
+function L() { return T[LANG]; }
+
+// ═══════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════
+const MONTHS = ['2025-12','2026-01','2026-02','2026-03','2026-04','2026-05'];
+const SP_NAMES = ['NGUYỄN QUỐC ĐẠT','LÊ THỊ ANH VI','NGUYỄN CÔNG DANH','PHẠM PHƯƠNG LIÊN','TRẦN PHAN HÙNG VŨ','PHẠM NGỌC VŨ','BÙI NGỌC THẢO'];
+const SP_DISPLAY = {
+  'NGUYỄN QUỐC ĐẠT': {main:'QUỐC ĐẠT',  sub:'Nguyễn'},
+  'LÊ THỊ ANH VI':   {main:'ANH VI',     sub:'Lê Thị'},
+  'NGUYỄN CÔNG DANH':{main:'CÔNG DANH',  sub:'Nguyễn'},
+  'PHẠM PHƯƠNG LIÊN':{main:'PHƯƠNG LIÊN',sub:'Phạm'},
+  'TRẦN PHAN HÙNG VŨ':{main:'HÙNG VŨ',  sub:'Trần Phan'},
+  'PHẠM NGỌC VŨ':    {main:'NGỌC VŨ',   sub:'Phạm'},
+  'BÙI NGỌC THẢO':   {main:'NGỌC THẢO', sub:'Bùi'}
+};
+const SP_SHORT = {
+  'NGUYỄN QUỐC ĐẠT':'Q.ĐẠT','LÊ THỊ ANH VI':'ANH VI','NGUYỄN CÔNG DANH':'C.DANH',
+  'PHẠM PHƯƠNG LIÊN':'P.LIÊN','TRẦN PHAN HÙNG VŨ':'H.VŨ','PHẠM NGỌC VŨ':'N.VŨ','BÙI NGỌC THẢO':'N.THẢO'
+};
+const SP_MONTHLY = {
+  'NGUYỄN QUỐC ĐẠT': {'2026-04':1},
+  'LÊ THỊ ANH VI':   {'2026-02':1,'2026-03':2,'2026-05':2},
+  'NGUYỄN CÔNG DANH':{'2026-01':1,'2026-03':2,'2026-04':1},
+  'PHẠM PHƯƠNG LIÊN':{'2025-12':1,'2026-01':2,'2026-03':2},
+  'TRẦN PHAN HÙNG VŨ':{'2026-01':1,'2026-04':3,'2026-05':2},
+  'PHẠM NGỌC VŨ':    {'2025-12':2,'2026-01':2,'2026-02':2,'2026-04':1},
+  'BÙI NGỌC THẢO':   {'2026-03':1}
+};
+const SP_PIPELINE = {
+  'NGUYỄN QUỐC ĐẠT': {total:318,laiThu:137,cocCho:1},
+  'LÊ THỊ ANH VI':   {total:379,laiThu:98, cocCho:1},
+  'NGUYỄN CÔNG DANH':{total:109,laiThu:52, cocCho:2},
+  'PHẠM PHƯƠNG LIÊN':{total:255,laiThu:68, cocCho:3},
+  'TRẦN PHAN HÙNG VŨ':{total:143,laiThu:68,cocCho:4},
+  'PHẠM NGỌC VŨ':    {total:234,laiThu:54, cocCho:2},
+  'BÙI NGỌC THẢO':   {total:23, laiThu:17, cocCho:0}
+};
+const DEPOSIT_MONTHLY = {
+  '2025-11':{total:1,choKhung:0},'2025-12':{total:5,choKhung:0},
+  '2026-01':{total:8,choKhung:1},'2026-02':{total:1,choKhung:0},
+  '2026-03':{total:13,choKhung:3},'2026-04':{total:9,choKhung:3},'2026-05':{total:7,choKhung:6}
+};
+const DEPOSIT_ALL = {total:44, choKhung:13};
+const MODEL_COLORS = {
+  'BYD SEALION 6':'#e60012','BYD DOLPHIN 2026':'#3498db',
+  'BYD SEAL 5':'#f39c12','BYD M6':'#00c17c','BYD ATTO 2':'#9b59b6','BYD ATTO 3':'#1abc9c'
+};
+const MODEL_MONTHLY = {
+  '2025-12':{'BYD M6':2,'BYD ATTO 3':1},
+  '2026-01':{'BYD SEALION 6':4,'BYD M6':1,'BYD SEAL 5':1},
+  '2026-02':{'BYD SEALION 6':1,'BYD SEAL 5':1,'BYD ATTO 3':1},
+  '2026-03':{'BYD SEALION 6':4,'BYD ATTO 2':2,'BYD M6':1},
+  '2026-04':{'BYD SEALION 6':1,'BYD SEAL 5':2,'BYD M6':1,'BYD DOLPHIN 2026':2},
+  '2026-05':{'BYD DOLPHIN 2026':3,'BYD SEAL 5':1}
+};
+const CONVERSION = {
+  '2025-12':{laiThu:2,  invoice:3, note:'*'},
+  '2026-01':{laiThu:140,invoice:6, note:''},
+  '2026-02':{laiThu:50, invoice:3, note:''},
+  '2026-03':{laiThu:148,invoice:7, note:''},
+  '2026-04':{laiThu:84, invoice:6, note:''},
+  '2026-05':{laiThu:90, invoice:4, note:'●'}
+};
+const PROVINCE_SOLD = {
+  'Bình Định':11,'Không ghi nhận':11,'Gia Lai':3,'Quảng Ngãi':1,'Phú Yên':1,'Khánh Hòa':1,'Hải Phòng':1
+};
+const PROVINCE_COLORS = ['#e60012','#888','#3498db','#00c17c','#f39c12','#9b59b6','#1abc9c'];
+const MODEL_BY_PROV = {
+  'Bình Định':     {'BYD SEAL 5':2,'BYD DOLPHIN 2026':2,'BYD SEALION 6':3,'BYD M6':2,'BYD ATTO 2':2},
+  'Không ghi nhận':{'BYD DOLPHIN 2026':1,'BYD SEAL 5':2,'BYD SEALION 6':6,'BYD ATTO 3':1,'BYD M6':1},
+  'Gia Lai':       {'BYD DOLPHIN 2026':1,'BYD M6':1,'BYD SEALION 6':1},
+  'Quảng Ngãi':    {'BYD DOLPHIN 2026':1},
+  'Phú Yên':       {'BYD SEAL 5':1},
+  'Khánh Hòa':     {'BYD M6':1},
+  'Hải Phòng':     {'BYD ATTO 3':1}
+};
+const KHO_DATA = [
+  {model:'BYD ATTO 3',       variant:'Dynamic', color:'Cosmos Black',  vin:'LGXCE4DB5S2109503',days:140,status:'Kho'},
+  {model:'BYD M6',           variant:'Standard',color:'Crystal White', vin:'LC0CE4CB6S0561055', days:90, status:'Kho'},
+  {model:'BYD M6',           variant:'Standard',color:'Crystal White', vin:'LC0CE4CB8T0051579', days:42, status:'Booking'},
+  {model:'BYD SEALION 6',    variant:'Dynamic', color:'Arctic White',  vin:'LGXC74C4XSG035432',days:42, status:'Kho'},
+  {model:'BYD SEALION 6',    variant:'Premium', color:'Arctic White',  vin:'LGXC74C45TG013159',days:27, status:'Kho'},
+  {model:'BYD SEAL 5',       variant:'Premium', color:'Harbour Grey',  vin:'LC0C76C44SG037451', days:27, status:'Kho'},
+  {model:'BYD DOLPHIN 2026', variant:'Dynamic', color:'Harbour Grey',  vin:'LC0CE4CC3TG017405',days:11, status:'Booking'},
+  {model:'BYD SEALION 6',    variant:'Premium', color:'Arctic White',  vin:'LGXC74C40TG013327',days:11, status:'Kho'},
+  {model:'BYD SEALION 6',    variant:'Premium', color:'Arctic White',  vin:'LGXC74C42TG013328',days:11, status:'Booking'},
+  {model:'BYD SEALION 6',    variant:'Premium', color:'Arctic White',  vin:'LGXC74C48TG013169',days:11, status:'Kho'},
+  {model:'BYD SEALION 6',    variant:'Premium', color:'Arctic White',  vin:'LGXC74C46TG013347',days:11, status:'Kho'},
+  {model:'BYD DOLPHIN 2026', variant:'Dynamic', color:'Ski White',     vin:'Chờ VIN',           days:0,  status:'Booking'},
+  {model:'BYD DOLPHIN 2026', variant:'Dynamic', color:'Atlantis Grey', vin:'Chờ VIN',           days:0,  status:'Booking'}
+];
+const DEPOSIT_DATA = [
+  {model:'BYD DOLPHIN 2026',sp:'QUỐC ĐẠT',    full:'Nguyễn Quốc Đạt',   date:'25/05/2026',w:0},
+  {model:'BYD M6',          sp:'HÙNG VŨ',      full:'Trần Phan Hùng Vũ', date:'21/05/2026',w:4},
+  {model:'BYD SEALION 6',   sp:'HÙNG VŨ',      full:'Trần Phan Hùng Vũ', date:'16/05/2026',w:9},
+  {model:'BYD DOLPHIN 2026',sp:'PHƯƠNG LIÊN',  full:'Phạm Phương Liên',  date:'09/05/2026',w:16},
+  {model:'BYD DOLPHIN 2026',sp:'CÔNG DANH',    full:'Nguyễn Công Danh',  date:'04/05/2026',w:21},
+  {model:'BYD DOLPHIN 2026',sp:'ANH VI',        full:'Lê Thị Anh Vi',     date:'04/05/2026',w:21},
+  {model:'BYD DOLPHIN 2026',sp:'HÙNG VŨ',      full:'Trần Phan Hùng Vũ', date:'29/04/2026',w:26},
+  {model:'BYD DOLPHIN 2026',sp:'CÔNG DANH',    full:'Nguyễn Công Danh',  date:'29/04/2026',w:26},
+  {model:'BYD SEAL 5',      sp:'PHƯƠNG LIÊN',  full:'Phạm Phương Liên',  date:'25/04/2026',w:30},
+  {model:'BYD M6',          sp:'PHƯƠNG LIÊN',  full:'Phạm Phương Liên',  date:'27/03/2026',w:59},
+  {model:'BYD DOLPHIN',     sp:'HÙNG VŨ',      full:'Trần Phan Hùng Vũ', date:'19/03/2026',w:67},
+  {model:'BYD DOLPHIN',     sp:'NGỌC VŨ',      full:'Phạm Ngọc Vũ',      date:'14/03/2026',w:72},
+  {model:'BYD SEALION 6',   sp:'NGỌC VŨ',      full:'Phạm Ngọc Vũ',      date:'26/01/2026',w:119}
+];
+
+// ═══════════════════════════════════════════════
+// CHART INSTANCES & STATE
+// ═══════════════════════════════════════════════
+let cMonthly, cModel, cSP, cProvince;
+let currentFilter = 'all';
+
+// ═══════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════
+function getSales(f) {
+  const t = {};
+  SP_NAMES.forEach(sp => {
+    t[sp] = f==='all' ? Object.values(SP_MONTHLY[sp]||{}).reduce((a,b)=>a+b,0) : (SP_MONTHLY[sp]||{})[f]||0;
+  });
+  return t;
+}
+function totalSales(f) { return Object.values(getSales(f)).reduce((a,b)=>a+b,0); }
+function getModels(f) {
+  if (f==='all') {
+    const t={};
+    MONTHS.forEach(m=>Object.entries(MODEL_MONTHLY[m]||{}).forEach(([k,v])=>t[k]=(t[k]||0)+v));
+    return t;
+  }
+  return MODEL_MONTHLY[f]||{};
+}
+function mShort(f) { return L().mShort[f] || f; }
+function provDisplayName(p) { return L().provMap[p] || p; }
+
+// ═══════════════════════════════════════════════
+// RENDER FILTER BAR
+// ═══════════════════════════════════════════════
+function renderFilterBar() {
+  const lv = L();
+  const months = Object.entries(lv.filterMonths);
+  document.getElementById('filter-bar').innerHTML =
+    `<span class="filter-label">${lv.filterLabel}</span>` +
+    `<button class="filter-btn${currentFilter==='all'?' active':''}" onclick="setFilter('all',this)">${lv.filterAll}</button>` +
+    `<div class="filter-sep"></div>` +
+    months.map(([k,label])=>
+      `<button class="filter-btn${currentFilter===k?' active':''}" onclick="setFilter('${k}',this)">${label}</button>`
+    ).join('');
+}
+
+// ═══════════════════════════════════════════════
+// RENDER FUNNEL
+// ═══════════════════════════════════════════════
+function renderFunnel() {
+  const lv = L();
+  document.getElementById('funnel-card').innerHTML = `
+    <div class="card-title">${lv.funnelTitle} <span class="badge">${lv.funnelSnap}</span></div>
+    <div class="funnel-wrap">
+      <div class="funnel-row">
+        <div class="funnel-stage">${lv.stageConsult}</div>
+        <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:100%;background:#e60012"></div></div>
+        <div class="funnel-count" style="color:#e60012">923</div>
+        <div class="funnel-pct">100%</div>
+      </div>
+      <div class="funnel-arrow">${lv.arrow1}</div>
+      <div class="funnel-row">
+        <div class="funnel-stage">${lv.stageTest}</div>
+        <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:53.5%;background:#f39c12"></div></div>
+        <div class="funnel-count" style="color:#f39c12">494</div>
+        <div class="funnel-pct">53.5%</div>
+      </div>
+      <div class="funnel-arrow">${lv.arrow2}</div>
+      <div class="funnel-row">
+        <div class="funnel-stage">${lv.stageDeposit}</div>
+        <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:1.4%;background:#3498db;min-width:12px"></div></div>
+        <div class="funnel-count" style="color:#3498db">13</div>
+        <div class="funnel-pct">1.4%</div>
+      </div>
+      <div class="funnel-arrow">${lv.arrow3}</div>
+      <div class="funnel-row">
+        <div class="funnel-stage">${lv.stageInvoice}</div>
+        <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:0.1%;background:#9b59b6;min-width:6px"></div></div>
+        <div class="funnel-count" style="color:#9b59b6">1</div>
+        <div class="funnel-pct">0.1%</div>
+      </div>
+      <div class="funnel-arrow">${lv.arrow4}</div>
+      <div class="funnel-row">
+        <div class="funnel-stage">${lv.stageDlv}</div>
+        <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:3.0%;background:#00c17c;min-width:16px"></div></div>
+        <div class="funnel-count" style="color:#00c17c">28</div>
+        <div class="funnel-pct">3.0%</div>
+      </div>
+      <div class="funnel-row" style="opacity:.6">
+        <div class="funnel-stage">${lv.stageRefund}</div>
+        <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:0.2%;background:#555;min-width:6px"></div></div>
+        <div class="funnel-count" style="color:#555">2</div>
+        <div class="funnel-pct" style="color:#555">0.2%</div>
+      </div>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════
+// APPLY STATIC TEXT (IDs)
+// ═══════════════════════════════════════════════
+function applyStaticText() {
+  const lv = L();
+  document.getElementById('hdr-sub').textContent        = lv.hdrSub;
+  document.getElementById('hdr-updated').textContent    = lv.hdrUpdated;
+  document.getElementById('sec-overview').textContent   = lv.secOverview;
+  document.getElementById('sec-pipeline').textContent   = lv.secPipeline;
+  document.getElementById('sec-sp').textContent         = lv.secSP;
+  document.getElementById('sec-inventory').textContent  = lv.secInventory;
+  document.getElementById('sec-province').textContent   = lv.secProvince;
+  document.getElementById('sec-deposits').textContent   = lv.secDeposits;
+  document.getElementById('kpi1-label').textContent     = lv.kpi1Label;
+  document.getElementById('kpi1-sub').textContent       = lv.kpi1Sub;
+  document.getElementById('kpi2-label').textContent     = lv.kpi2Label;
+  document.getElementById('kpi3-label').textContent     = lv.kpi3Label;
+  document.getElementById('kpi5-label').textContent     = lv.kpi5Label;
+  document.getElementById('kpi5-sub').textContent       = lv.kpi5Sub;
+  document.getElementById('kpi6-label').textContent     = lv.kpi6Label;
+  document.getElementById('kpi6-sub').textContent       = lv.kpi6Sub;
+  document.getElementById('monthly-title').textContent  = lv.monthlyTitle;
+  document.getElementById('conv-title').textContent     = lv.convTitle;
+  document.getElementById('conv-th-month').textContent  = lv.convMonth;
+  document.getElementById('conv-th-test').textContent   = lv.convTest;
+  document.getElementById('conv-th-inv').textContent    = lv.convInv;
+  document.getElementById('conv-th-rate').textContent   = lv.convRate;
+  document.getElementById('sp-title').textContent       = lv.spTitle;
+  document.getElementById('sp-header').innerHTML        =
+    `<span>${lv.spColName}</span><span>${lv.spColPipe}</span>
+     <span style="text-align:center">${lv.spColLead}</span>
+     <span style="text-align:center">${lv.spColWait}</span>
+     <span style="text-align:center">${lv.spColSold}</span>
+     <span style="text-align:center">${lv.spColRate}</span>`;
+  document.getElementById('inv-model-title').textContent = lv.invModel;
+  document.getElementById('inv-kho-title').textContent    = lv.invKho;
+  document.getElementById('kho-thead').innerHTML =
+    `<th>${lv.colModel}</th><th>${lv.colVariant}</th><th>${lv.colColor}</th>
+     <th>${lv.colVIN}</th><th>${lv.colAge}</th><th>${lv.colStatus}</th>`;
+  document.getElementById('prov-list-title').textContent = lv.provTitle;
+  document.getElementById('prov-badge').textContent      = lv.provBadge;
+  document.getElementById('prov-chart-title').textContent= lv.provChart;
+  document.getElementById('dep-title').textContent       = lv.depTitle;
+  document.getElementById('dep-badge').textContent       = lv.depBadge;
+  document.getElementById('sp-chart-title').textContent  = lv.spChartTitle;
+}
+
+// ═══════════════════════════════════════════════
+// RENDER KPIs
+// ═══════════════════════════════════════════════
+function renderKPIs(f) {
+  const lv = L();
+  const sold = totalSales(f);
+  document.getElementById('kpi-invoice').textContent = sold;
+  if (f === 'all') {
+    document.getElementById('kpi4-label').textContent   = lv.kpi4Label;
+    document.getElementById('kpi-invoice-sub').textContent = lv.kpi4Sub;
+    document.getElementById('kpi-invoice-sub').className   = 'kpi-delta up';
+    document.getElementById('kpi-deposit-total').textContent = DEPOSIT_ALL.total;
+    document.getElementById('kpi-coc-wait').textContent      = DEPOSIT_ALL.choKhung;
+    document.getElementById('kpi-deposit-sub').textContent   = lv.kpi2Sub;
+    document.getElementById('kpi-coc-wait-sub').textContent  = lv.kpi3Warn;
+  } else {
+    const dm = DEPOSIT_MONTHLY[f] || {total:0,choKhung:0};
+    document.getElementById('kpi4-label').textContent   = lv.kpi4LabelM;
+    document.getElementById('kpi-invoice-sub').textContent = lv.kpi4SubM(mShort(f));
+    document.getElementById('kpi-invoice-sub').className   = 'kpi-delta neutral';
+    document.getElementById('kpi-deposit-total').textContent = dm.total;
+    document.getElementById('kpi-coc-wait').textContent      = dm.choKhung;
+    document.getElementById('kpi-deposit-sub').textContent   = lv.kpi2SubM(mShort(f));
+    document.getElementById('kpi-coc-wait-sub').textContent  = dm.choKhung>0 ? lv.kpi3Warn : lv.kpi3Ok;
+  }
+}
+
+// ═══════════════════════════════════════════════
+// RENDER CONVERSION TABLE
+// ═══════════════════════════════════════════════
+function renderConvTable() {
+  const lv = L();
+  const rows = ['2025-12','2026-01','2026-02','2026-03','2026-04','2026-05'].map(m => {
+    const c = CONVERSION[m];
+    const rate = c.laiThu > 0 ? (c.invoice/c.laiThu*100) : 0;
+    const rateStr = c.laiThu===0 ? '—' : rate.toFixed(1)+'%';
+    const rateColor = rate>=7?'#00c17c':rate>=5?'#f39c12':'#e60012';
+    const barW = Math.min(rate,12)/12*100;
+    const noteHtml = c.note==='●' ? lv.convCur : c.note==='*' ? lv.convPart : '';
+    return `<tr>
+      <td style="font-weight:600;color:#fff">${mShort(m)} ${noteHtml}</td>
+      <td class="muted">${c.laiThu}</td>
+      <td style="color:#3498db;font-weight:600">${c.invoice}</td>
+      <td>
+        <span class="rate-bar-wrap"><span class="rate-bar-fill" style="width:${barW}%;background:${rateColor};display:block;height:100%;border-radius:3px"></span></span>
+        <span style="color:${rateColor};font-weight:700">${rateStr}</span>
+      </td>
+    </tr>`;
+  });
+  document.getElementById('conv-tbody').innerHTML = rows.join('');
+}
+
+// ═══════════════════════════════════════════════
+// RENDER SP TABLE
+// ═══════════════════════════════════════════════
+function renderSPTable(f) {
+  const lv = L();
+  document.getElementById('sp-period-badge').textContent = f==='all' ? lv.spAllTime : mShort(f);
+  const sales = getSales(f);
+  const maxTotal = Math.max(...SP_NAMES.map(sp=>SP_PIPELINE[sp].total));
+  const sorted = [...SP_NAMES].sort((a,b)=>(sales[b]||0)-(sales[a]||0));
+  document.getElementById('sp-table').innerHTML = sorted.map(sp => {
+    const p = SP_PIPELINE[sp];
+    const s = sales[sp]||0;
+    const d = SP_DISPLAY[sp];
+    const rate = f==='all' ? ((s/p.total)*100).toFixed(1)+'%' : (s>0?'✓':'—');
+    const rateColor = parseFloat(rate)>=3?'#00c17c':parseFloat(rate)>=1?'#f39c12':'#888';
+    const barW = Math.round(p.total/maxTotal*100);
+    return `<div class="sp-item">
+      <div><div class="sp-name">${d.main}</div><div class="sp-sub">${d.sub}</div></div>
+      <div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <div class="sp-bar-wrap" style="flex:1"><div class="sp-bar" style="width:${barW}%"></div></div>
+        </div>
+        <div style="font-size:10px;color:var(--sub);margin-top:3px">${lv.spInfo(p.total,p.laiThu,p.cocCho)}</div>
+      </div>
+      <div class="sp-num" style="color:var(--sub)">${p.total}</div>
+      <div class="sp-num" style="color:${p.cocCho>0?'#f39c12':'#555'}">${p.cocCho}</div>
+      <div class="sp-num" style="color:${s>0?'#00c17c':'#555'}">${s}</div>
+      <div class="sp-num" style="color:${rateColor}">${rate}</div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════
+// RENDER MONTHLY CHART
+// ═══════════════════════════════════════════════
+function renderMonthly() {
+  const lv = L();
+  const vals = MONTHS.map(m=>Object.values(MODEL_MONTHLY[m]||{}).reduce((a,b)=>a+b,0));
+  if (cMonthly) cMonthly.destroy();
+  cMonthly = new Chart(document.getElementById('chartMonthly'), {
+    type:'bar',
+    data:{labels:lv.chartMonths,datasets:[{
+      label:lv.chartCar,data:vals,
+      backgroundColor:MONTHS.map(m=>m===currentFilter?'#e60012':'rgba(230,0,18,.45)'),
+      borderRadius:5,barPercentage:.65
+    }]},
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>lv.chartCarTip(c.raw)}}},
+      scales:{
+        x:{ticks:{color:'#888',font:{size:10}},grid:{color:'#1e1e1e'}},
+        y:{ticks:{color:'#888',font:{size:10},stepSize:1},grid:{color:'#1e1e1e'}}
+      }
+    }
+  });
+}
+
+// ═══════════════════════════════════════════════
+// RENDER MODEL DONUT
+// ═══════════════════════════════════════════════
+function renderModel(f) {
+  document.getElementById('model-badge').textContent = mShort(f);
+  const data=getModels(f), labels=Object.keys(data), vals=Object.values(data);
+  const colors=labels.map(l=>MODEL_COLORS[l]||'#555'), total=vals.reduce((a,b)=>a+b,0);
+  if (cModel) cModel.destroy();
+  cModel = new Chart(document.getElementById('chartModel'), {
+    type:'doughnut',
+    data:{labels,datasets:[{data:vals,backgroundColor:colors,borderWidth:2,borderColor:'#161616'}]},
+    options:{
+      responsive:true,maintainAspectRatio:false,cutout:'65%',
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.label}: ${c.raw} (${((c.raw/total)*100).toFixed(0)}%)`}}}
+    }
+  });
+  document.getElementById('model-legend').innerHTML = labels.map((l,i) => {
+    const pct=total>0?(vals[i]/total*100).toFixed(0):0;
+    return `<div class="model-row">
+      <div class="model-dot" style="background:${colors[i]}"></div>
+      <div class="model-name">${l.replace('BYD ','')}</div>
+      <div class="model-bar-w"><div class="model-bar-f" style="width:${pct}%;background:${colors[i]}"></div></div>
+      <div class="model-cnt" style="color:${colors[i]}">${vals[i]}</div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════
+// RENDER SP CHART
+// ═══════════════════════════════════════════════
+function renderSPChart(f) {
+  const lv = L();
+  document.getElementById('sp-chart-badge').textContent = f==='all' ? lv.spAllTime : mShort(f);
+  const sales=getSales(f);
+  if (cSP) cSP.destroy();
+  cSP = new Chart(document.getElementById('chartSP'), {
+    type:'bar',
+    data:{
+      labels:SP_NAMES.map(sp=>SP_SHORT[sp]),
+      datasets:[
+        {label:lv.chartSold, data:SP_NAMES.map(sp=>sales[sp]||0), backgroundColor:'#e60012',borderRadius:4,barPercentage:.5,categoryPercentage:.75},
+        {label:lv.chartTest, data:SP_NAMES.map(sp=>SP_PIPELINE[sp].laiThu), backgroundColor:'rgba(243,156,18,.3)',borderRadius:4,barPercentage:.5,categoryPercentage:.75}
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{labels:{color:'#888',font:{size:11}},position:'top'}},
+      scales:{
+        x:{ticks:{color:'#888',font:{size:11}},grid:{color:'#1e1e1e'}},
+        y:{ticks:{color:'#888',font:{size:11},stepSize:1},grid:{color:'#1e1e1e'}}
+      }
+    }
+  });
+}
+
+// ═══════════════════════════════════════════════
+// RENDER PROVINCE
+// ═══════════════════════════════════════════════
+function renderProvince() {
+  const total=Object.values(PROVINCE_SOLD).reduce((a,b)=>a+b,0);
+  const sorted=Object.entries(PROVINCE_SOLD).sort((a,b)=>b[1]-a[1]);
+  document.getElementById('province-list').innerHTML = sorted.map(([prov,cnt],i) => {
+    const pct=(cnt/total*100).toFixed(1), color=PROVINCE_COLORS[i]||'#555';
+    return `<div class="prov-row">
+      <div class="prov-name">${provDisplayName(prov)}</div>
+      <div class="prov-bar-wrap"><div class="prov-bar" style="width:${cnt/total*100}%;background:${color}"></div></div>
+      <div class="prov-cnt" style="color:${color}">${cnt}</div>
+      <div class="prov-pct">${pct}%</div>
+    </div>`;
+  }).join('');
+  const provLabels=sorted.filter(([p])=>p!=='Không ghi nhận').map(([p])=>provDisplayName(p));
+  const modelKeys=['BYD SEALION 6','BYD DOLPHIN 2026','BYD SEAL 5','BYD M6','BYD ATTO 2','BYD ATTO 3'];
+  const provKeysRaw=sorted.filter(([p])=>p!=='Không ghi nhận').map(([p])=>p);
+  const datasets=modelKeys.map(model=>({
+    label:model.replace('BYD ',''),
+    data:provKeysRaw.map(prov=>(MODEL_BY_PROV[prov]||{})[model]||0),
+    backgroundColor:MODEL_COLORS[model]||'#555',borderRadius:3
+  }));
+  if (cProvince) cProvince.destroy();
+  cProvince = new Chart(document.getElementById('chartProvince'), {
+    type:'bar',data:{labels:provLabels,datasets},
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{labels:{color:'#888',font:{size:10}},position:'top'},tooltip:{mode:'index',intersect:false}},
+      scales:{
+        x:{stacked:true,ticks:{color:'#888',font:{size:11}},grid:{color:'#1e1e1e'}},
+        y:{stacked:true,ticks:{color:'#888',font:{size:11},stepSize:1},grid:{color:'#1e1e1e'}}
+      }
+    }
+  });
+}
+
+// ═══════════════════════════════════════════════
+// RENDER KHO TABLE
+// ═══════════════════════════════════════════════
+function renderKho() {
+  const lv = L();
+  document.getElementById('kho-tbody').innerHTML = KHO_DATA.map(r => {
+    const ageClass=r.days>90?'age-high':r.days>30?'age-warn':'age-ok';
+    const tag = r.status==='Kho'
+      ? `<span class="tag tag-kho">${lv.tagAvail}</span>`
+      : `<span class="tag tag-book">${lv.tagBooked}</span>`;
+    const vin = r.vin==='Chờ VIN'
+      ? `<span class="tag tag-wait">${lv.tagWaitVIN}</span>`
+      : `<span style="font-size:11px;color:var(--sub);font-family:monospace">${r.vin.slice(-8)}</span>`;
+    const ageStr = r.days>0 ? lv.days(r.days) : lv.estDate;
+    return `<tr>
+      <td><strong>${r.model.replace('BYD ','').replace('2026 ','')}</strong></td>
+      <td class="muted">${r.variant}</td><td class="muted">${r.color}</td>
+      <td>${vin}</td><td class="${ageClass}">${ageStr}</td><td>${tag}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════
+// RENDER DEPOSITS
+// ═══════════════════════════════════════════════
+function renderDeposits() {
+  const lv = L();
+  document.getElementById('deposit-list').innerHTML = DEPOSIT_DATA.map(d => {
+    const wc=d.w>60?'age-high':d.w>20?'age-warn':'age-ok';
+    return `<div class="dep-item">
+      <div>
+        <div class="dep-model">${d.model}</div>
+        <div class="dep-sp">👤 ${d.full}</div>
+        <div class="no-frame">${lv.depNoVIN}</div>
+      </div>
+      <div>
+        <div class="dep-date">📅 ${d.date}</div>
+        <div class="dep-days ${wc}">${d.w===0 ? lv.depToday : lv.depDays(d.w)}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════
+// SET LANGUAGE
+// ═══════════════════════════════════════════════
+function setLang(lang) {
+  LANG = lang;
+  document.getElementById('lang-vi').classList.toggle('active', lang==='vi');
+  document.getElementById('lang-en').classList.toggle('active', lang==='en');
+  document.documentElement.lang = lang;
+  applyStaticText();
+  renderFilterBar();
+  renderFunnel();
+  renderKPIs(currentFilter);
+  renderConvTable();
+  renderSPTable(currentFilter);
+  renderModel(currentFilter);
+  renderSPChart(currentFilter);
+  renderMonthly();
+  renderKho();
+  renderDeposits();
+  renderProvince();
+}
+
+// ═══════════════════════════════════════════════
+// FILTER
+// ═══════════════════════════════════════════════
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderKPIs(f);
+  renderSPTable(f);
+  renderModel(f);
+  renderSPChart(f);
+  if (cMonthly) {
+    cMonthly.data.datasets[0].backgroundColor = MONTHS.map(m=>m===f?'#e60012':'rgba(230,0,18,.45)');
+    cMonthly.update();
+  }
+}
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+Chart.defaults.color='#888';
+Chart.defaults.borderColor='#1e1e1e';
+Chart.defaults.font.family="'Segoe UI', Arial, sans-serif";
+setLang('vi');
+</script>
+</body>
+</html>
