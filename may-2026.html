@@ -255,7 +255,7 @@ const T={
     sec3:'Kho Xe Showroom',sec4:'Sự Kiện Marketing Tháng 5/2026',
     kpis:['Tổng Lead','Lái Thử','Đặt Cọc','Hóa Đơn'],
     kpiSub:['khách hàng tháng 5','lượt lái thử','đơn đặt cọc','xe đã xuất HĐ'],
-    arrTxt:['Lead → TD','TD → Đặt cọc','Cọc → HĐ'],
+    arrTxt:['Lead → Lái thử','Lái thử → Hóa đơn','Lead → Hóa đơn (tổng thể)'],
     tLeadModel:'Lead theo dòng xe',tLeadStatus:'Trạng thái khách hàng',
     tLeadSource:'Nguồn khách',tTdEvent:'Lái thử theo sự kiện',
     tInvModel:'Hóa đơn theo dòng xe',tInvList:'Chi tiết hóa đơn tháng 5',
@@ -295,7 +295,7 @@ const T={
     sec3:'Showroom Inventory',sec4:'May 2026 Marketing Events',
     kpis:['Total Leads','Test Drives','Deposits','Invoices'],
     kpiSub:['customers in May','test drives','deposit orders','cars invoiced'],
-    arrTxt:['Lead → TD','TD → Deposit','Dep → Invoice'],
+    arrTxt:['Lead → Test Drive','Test Drive → Invoice','Lead → Invoice (overall)'],
     tLeadModel:'Leads by Model',tLeadStatus:'Customer Status',
     tLeadSource:'Lead Source',tTdEvent:'Test Drives by Event',
     tInvModel:'Invoices by Model',tInvList:'May Invoice Details',
@@ -335,7 +335,7 @@ const T={
     sec3:'展厅车辆库存',sec4:'2026年5月营销活动',
     kpis:['潜在客户','试驾','订金','成交开票'],
     kpiSub:['5月客户总数','试驾次数','订金单数','成交开票数'],
-    arrTxt:['潜客→试驾','试驾→订金','订金→成交'],
+    arrTxt:['潜客→试驾','试驾→成交','潜客→成交(综合)'],
     tLeadModel:'按车型分潜客',tLeadStatus:'客户状态',
     tLeadSource:'客户来源',tTdEvent:'按活动试驾',
     tInvModel:'按车型成交',tInvList:'5月成交明细',
@@ -505,7 +505,7 @@ function renderFunnel(){
     {n:dep,  label:lv.kpis[2], sub:lv.kpiSub[2], color:'#3498db'},
     {n:inv,  label:lv.kpis[3], sub:lv.kpiSub[3], color:'#00c17c'},
   ];
-  const rates=[pct(td,lead),pct(dep,td),pct(inv,dep)];
+  const rates=[pct(td,lead),pct(inv,td),pct(inv,lead)];
   let html='';
   items.forEach((it,i)=>{
     html+=`<div class="fcard" style="--accent:${it.color}">
