@@ -108,12 +108,16 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,'PingFa
 @media(max-width:700px){.event-grid{grid-template-columns:1fr}}
 .ecard{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color .2s}
 .ecard:hover{border-color:rgba(230,0,18,.4)}
-.ecard-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:3px;background:#000;max-height:200px}
-.ecard-gallery::-webkit-scrollbar{height:3px}
-.ecard-gallery::-webkit-scrollbar-thumb{background:#333;border-radius:2px}
-.ecard-gallery img{height:200px;min-width:260px;max-width:320px;object-fit:cover;scroll-snap-align:start;flex-shrink:0;cursor:pointer;transition:opacity .2s}
-.ecard-gallery img:hover{opacity:.85}
-.ecard-img-ph{width:100%;height:160px;background:var(--card2);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--sub);font-size:32px;gap:8px}
+/* PHOTO GALLERY */
+.gallery-section{margin-top:24px}
+.gallery-strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+.gallery-strip::-webkit-scrollbar{height:5px}
+.gallery-strip::-webkit-scrollbar-track{background:#1a1a1a;border-radius:3px}
+.gallery-strip::-webkit-scrollbar-thumb{background:#444;border-radius:3px}
+.gallery-strip img{height:220px;min-width:300px;max-width:380px;object-fit:cover;border-radius:8px;scroll-snap-align:start;flex-shrink:0;cursor:zoom-in;transition:transform .2s,opacity .2s;border:1px solid var(--border)}
+.gallery-strip img:hover{transform:scale(1.02);opacity:.92}
+.gallery-label{font-size:10px;font-weight:700;letter-spacing:.8px;color:var(--red);text-transform:uppercase;margin-bottom:8px}
+.gallery-count{font-size:11px;color:var(--sub);margin-bottom:8px}
 .ecard-body{padding:14px 16px}
 .ecard-date{font-size:10px;color:var(--red);font-weight:700;letter-spacing:.5px;margin-bottom:5px}
 .ecard-name{font-size:14px;font-weight:700;color:#fff;margin-bottom:3px}
@@ -230,6 +234,7 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,'PingFa
     <div class="sec-hdr"><div class="sec-title" id="t-sec4"></div></div>
     <div class="mkt-summary" id="mkt-summary"></div>
     <div class="event-grid" id="event-grid"></div>
+    <div id="photo-gallery"></div>
   </section>
 
 </div>
@@ -685,25 +690,17 @@ function renderMarketing(){
     {n:totContract,l:lv.mktSumLabels[3],c:'#00c17c'},
   ].map(({n,l,c})=>`<div class="msum-card"><div class="msum-n" style="color:${c}">${n}</div><div class="msum-l">${l}</div></div>`).join('');
 
+  // Event cards — no images, clean info layout
+  const accentColors=['#e60012','#f39c12','#9b59b6','#00c17c'];
   document.getElementById('event-grid').innerHTML=DATA.marketing.map((ev,i)=>{
     const etype=lv.evtTypeLabels[ev.type]||ev.type;
-    let mediaHtml='';
-    if(ev.imgs && ev.imgs.length>0){
-      mediaHtml=`<div class="ecard-gallery">${ev.imgs.map((src,j)=>
-        `<img src="${src}" alt="${etype} ${j+1}"
-          onerror="this.style.display='none'"
-          onclick="openLightbox('${src}')">`).join('')}</div>
-        <div style="font-size:9px;color:var(--sub);text-align:right;padding:3px 10px 0">← ${ev.imgs.length} ${LANG==='zh'?'张照片':LANG==='en'?'photos':'ảnh'} →</div>`;
-    } else {
-      mediaHtml=`<div class="ecard-img-ph"><span>📷</span><span style="font-size:11px">${lv.imgHint}</span></div>`;
-    }
     return `<div class="ecard">
-      ${mediaHtml}
+      <div style="height:4px;background:${accentColors[i]}"></div>
       <div class="ecard-body">
         <div class="ecard-date">${ev.date}</div>
         <div class="ecard-name">${etype}</div>
         <div class="ecard-loc">📍 ${ev.loc}</div>
-        <div class="ecard-stats">
+        <div class="ecard-stats" style="margin-top:12px">
           <div class="estat"><div class="estat-n" style="color:#f39c12">${ev.attend}</div><div class="estat-l">${lv.eStatLabels[0]}</div></div>
           <div class="estat"><div class="estat-n" style="color:#3498db">${ev.td}</div><div class="estat-l">${lv.eStatLabels[1]}</div></div>
           <div class="estat"><div class="estat-n" style="color:#00c17c">${ev.contracts}</div><div class="estat-l">${lv.eStatLabels[2]}</div></div>
@@ -712,6 +709,21 @@ function renderMarketing(){
       </div>
     </div>`;
   }).join('');
+
+  // Full-width photo gallery — all images merged
+  const allImgs = DATA.marketing.flatMap(ev=>ev.imgs||[]);
+  const gLabel = LANG==='zh'?'活动照片':LANG==='en'?'Event Photos':'Hình Ảnh Sự Kiện';
+  const gCount = LANG==='zh'?`${allImgs.length} 张`:LANG==='en'?`${allImgs.length} photos`:`${allImgs.length} ảnh`;
+  document.getElementById('photo-gallery').innerHTML = allImgs.length===0 ? '' : `
+    <div class="card" style="margin-top:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div class="gallery-label">${gLabel}</div>
+        <div class="gallery-count">${gCount} &nbsp;·&nbsp; ← cuộn →</div>
+      </div>
+      <div class="gallery-strip">
+        ${allImgs.map((src,i)=>`<img src="${src}" alt="photo ${i+1}" loading="lazy" onclick="openLightbox('${src}')" onerror="this.style.display='none'">`).join('')}
+      </div>
+    </div>`;
 }
 
 // ═══════════════════════════════════════════
