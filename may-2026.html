@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BYD Oway Quy Nhơn — Báo Cáo Tháng 5/2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#0a0a0a;--card:#141414;--card2:#1c1c1c;--border:#252525;
+  --red:#e60012;--text:#f0f0f0;--sub:#777;--green:#00c17c;
+  --orange:#f39c12;--blue:#3498db;--purple:#9b59b6;--teal:#1abc9c;
+  --yellow:#f1c40f;--nav-h:48px;--hdr-h:60px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:14px}
+
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:200;background:#0d0d0d;border-bottom:2px solid var(--red);height:var(--hdr-h);display:flex;align-items:center;justify-content:space-between;padding:0 28px;gap:14px}
+.hdr-left{display:flex;align-items:center;gap:12px}
+.logo{background:var(--red);color:#fff;font-weight:800;font-size:17px;letter-spacing:3px;padding:5px 13px;border-radius:4px}
+.hdr-title{font-size:14px;font-weight:700;color:#fff}
+.hdr-sub{font-size:10px;color:var(--sub);margin-top:2px}
+.hdr-right{display:flex;align-items:center;gap:12px}
+.lang-sw{display:flex;gap:2px;background:#1a1a1a;border-radius:20px;padding:3px;border:1px solid var(--border)}
+.lb{padding:3px 11px;border-radius:16px;border:none;background:transparent;color:var(--sub);font-size:11px;font-weight:700;cursor:pointer;transition:.2s;font-family:inherit}
+.lb.on{background:var(--red);color:#fff}
+.live{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--sub)}
+.dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* NAV */
+.nav{position:sticky;top:var(--hdr-h);z-index:199;background:#0d0d0d;border-bottom:1px solid var(--border);height:var(--nav-h);display:flex;align-items:center;padding:0 28px;gap:6px;overflow-x:auto}
+.nav-btn{padding:6px 18px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--sub);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.2s;font-family:inherit}
+.nav-btn:hover,.nav-btn.on{background:var(--red);border-color:var(--red);color:#fff}
+
+/* MAIN */
+.main{max-width:1480px;margin:0 auto;padding:24px 28px 48px}
+@media(max-width:768px){.main{padding:14px}}
+
+/* SECTION */
+.sec{margin-bottom:40px;scroll-margin-top:calc(var(--hdr-h) + var(--nav-h) + 12px)}
+.sec-hdr{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.sec-hdr::before{content:'';display:block;width:4px;height:20px;background:var(--red);border-radius:2px}
+.sec-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--sub)}
+.sec-badge{font-size:10px;padding:2px 8px;border-radius:8px;background:var(--card2);color:var(--sub);border:1px solid var(--border)}
+
+/* CARD */
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px}
+.ct{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--sub);margin-bottom:14px}
+
+/* GRID */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.g21{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:18px}
+.g12{display:grid;grid-template-columns:1fr 2fr;gap:14px;margin-bottom:18px}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}.g21,.g12{grid-template-columns:1fr}}
+@media(max-width:600px){.g4,.g3,.g2{grid-template-columns:1fr}}
+
+/* FUNNEL CARDS */
+.funnel-row{display:flex;align-items:center;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.fcard{flex:1;min-width:140px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 16px;position:relative;overflow:hidden;text-align:center}
+.fcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent,var(--red))}
+.fnum{font-size:38px;font-weight:900;line-height:1;color:#fff}
+.flabel{font-size:11px;color:var(--sub);margin-top:6px}
+.farrow{display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0}
+.farrow-icon{font-size:18px;color:var(--border)}
+.farrow-rate{font-size:10px;font-weight:700;color:var(--green);white-space:nowrap;background:rgba(0,193,124,.1);border:1px solid rgba(0,193,124,.3);border-radius:8px;padding:2px 7px}
+
+/* SP TABLE */
+.sp-table{width:100%;border-collapse:collapse;font-size:12px}
+.sp-table th{background:#0d0d0d;color:var(--sub);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:9px 12px;text-align:center;border-bottom:1px solid var(--border);white-space:nowrap}
+.sp-table th:first-child{text-align:left}
+.sp-table td{padding:11px 12px;border-bottom:1px solid #1c1c1c;text-align:center}
+.sp-table td:first-child{text-align:left;font-weight:700}
+.sp-table tr:hover td{background:var(--card2)}
+.sp-table .rank{display:inline-flex;width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-right:6px}
+.rank-1{background:rgba(241,196,15,.2);color:var(--yellow)}
+.rank-2{background:rgba(192,192,192,.15);color:#bbb}
+.rank-3{background:rgba(205,127,50,.15);color:#cd7f32}
+.rate-chip{display:inline-block;padding:2px 7px;border-radius:8px;font-size:10px;font-weight:700}
+.rate-hi{background:rgba(0,193,124,.15);color:var(--green)}
+.rate-mid{background:rgba(243,156,18,.15);color:var(--orange)}
+.rate-lo{background:rgba(230,0,18,.1);color:var(--red)}
+
+/* INVENTORY TABLE */
+.inv-table{width:100%;border-collapse:collapse;font-size:12px}
+.inv-table th{background:#0d0d0d;color:var(--sub);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:9px 12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+.inv-table td{padding:10px 12px;border-bottom:1px solid #1c1c1c}
+.inv-table tr:hover td{background:var(--card2)}
+.tag{display:inline-flex;align-items:center;gap:3px;padding:2px 9px;border-radius:10px;font-size:10px;font-weight:700}
+.tag-kho{background:rgba(0,193,124,.12);color:var(--green);border:1px solid rgba(0,193,124,.25)}
+.tag-bk{background:rgba(230,0,18,.1);color:var(--red);border:1px solid rgba(230,0,18,.25)}
+.age-ok{color:var(--green);font-weight:700}
+.age-warn{color:var(--orange);font-weight:700}
+.age-bad{color:var(--red);font-weight:700}
+
+/* INVOICE TABLE */
+.inv2-table{width:100%;border-collapse:collapse;font-size:12px}
+.inv2-table th{background:#0d0d0d;color:var(--sub);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:8px 10px;text-align:left;border-bottom:1px solid var(--border)}
+.inv2-table td{padding:10px 10px;border-bottom:1px solid #1c1c1c;font-size:12px}
+.inv2-table tr:hover td{background:var(--card2)}
+
+/* MARKETING CARDS */
+.event-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:700px){.event-grid{grid-template-columns:1fr}}
+.ecard{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color .2s}
+.ecard:hover{border-color:rgba(230,0,18,.4)}
+.ecard-img{width:100%;height:180px;object-fit:cover;background:var(--card2);display:block}
+.ecard-img-ph{width:100%;height:180px;background:var(--card2);display:flex;align-items:center;justify-content:center;color:var(--border);font-size:40px;cursor:default}
+.ecard-body{padding:14px 16px}
+.ecard-date{font-size:10px;color:var(--red);font-weight:700;letter-spacing:.5px;margin-bottom:5px}
+.ecard-name{font-size:14px;font-weight:700;color:#fff;margin-bottom:3px}
+.ecard-loc{font-size:11px;color:var(--sub);margin-bottom:10px}
+.ecard-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.estat{background:var(--card2);border-radius:8px;padding:8px 6px;text-align:center}
+.estat-n{font-size:18px;font-weight:800;color:#fff}
+.estat-l{font-size:9px;color:var(--sub);margin-top:2px;text-transform:uppercase;letter-spacing:.4px}
+.mkt-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.msum-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;text-align:center}
+.msum-n{font-size:28px;font-weight:800;color:#fff}
+.msum-l{font-size:10px;color:var(--sub);margin-top:4px}
+@media(max-width:700px){.mkt-summary{grid-template-columns:repeat(2,1fr)}}
+
+/* MINI CHART LABEL */
+.chart-wrap{position:relative}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:#0d0d0d}
+::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-left">
+    <div class="logo">BYD</div>
+    <div>
+      <div class="hdr-title" id="hdr-title"></div>
+      <div class="hdr-sub" id="hdr-sub"></div>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <div class="lang-sw">
+      <button class="lb on" id="l-vi" onclick="setLang('vi')">🇻🇳 VI</button>
+      <button class="lb" id="l-en" onclick="setLang('en')">🇺🇸 EN</button>
+      <button class="lb" id="l-zh" onclick="setLang('zh')">🇨🇳 中文</button>
+    </div>
+    <div class="live"><span class="dot"></span><span id="hdr-date"></span></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav-bar"></nav>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- ── TỔNG QUAN ── -->
+  <section class="sec" id="sec-overview">
+    <div class="sec-hdr"><div class="sec-title" id="t-sec1"></div><span class="sec-badge" id="t-period"></span></div>
+
+    <!-- FUNNEL -->
+    <div class="funnel-row" id="funnel-row"></div>
+
+    <!-- CHARTS ROW 1 -->
+    <div class="g3">
+      <div class="card"><div class="ct" id="t-lead-model"></div><div style="height:220px;position:relative"><canvas id="cLeadModel"></canvas></div></div>
+      <div class="card"><div class="ct" id="t-lead-status"></div><div style="height:220px;position:relative"><canvas id="cLeadStatus"></canvas></div></div>
+      <div class="card"><div class="ct" id="t-lead-source"></div><div style="height:220px;position:relative"><canvas id="cLeadSource"></canvas></div></div>
+    </div>
+
+    <!-- CHARTS ROW 2 -->
+    <div class="g2">
+      <div class="card"><div class="ct" id="t-td-event"></div><div style="height:200px;position:relative"><canvas id="cTdEvent"></canvas></div></div>
+      <div class="card"><div class="ct" id="t-inv-model"></div><div style="height:200px;position:relative"><canvas id="cInvModel"></canvas></div></div>
+    </div>
+
+    <!-- INVOICE LIST -->
+    <div class="card">
+      <div class="ct" id="t-inv-list"></div>
+      <div style="overflow-x:auto"><table class="inv2-table"><thead><tr id="inv2-thead"></tr></thead><tbody id="inv2-tbody"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- ── NVKD ── -->
+  <section class="sec" id="sec-sp">
+    <div class="sec-hdr"><div class="sec-title" id="t-sec2"></div></div>
+    <div class="card" style="margin-bottom:16px">
+      <div class="ct" id="t-sp-table-title"></div>
+      <div style="overflow-x:auto"><table class="sp-table"><thead><tr id="sp-thead"></tr></thead><tbody id="sp-tbody"></tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="ct" id="t-sp-chart-title"></div>
+      <div style="height:280px;position:relative"><canvas id="cSP"></canvas></div>
+    </div>
+  </section>
+
+  <!-- ── KHO XE ── -->
+  <section class="sec" id="sec-inv">
+    <div class="sec-hdr"><div class="sec-title" id="t-sec3"></div><span class="sec-badge" id="t-kho-badge"></span></div>
+    <div class="g3" style="margin-bottom:18px" id="kho-summary"></div>
+    <div class="card">
+      <div class="ct" id="t-kho-title"></div>
+      <div style="overflow-x:auto"><table class="inv-table"><thead><tr id="kho-thead"></tr></thead><tbody id="kho-tbody"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- ── MARKETING ── -->
+  <section class="sec" id="sec-mkt">
+    <div class="sec-hdr"><div class="sec-title" id="t-sec4"></div></div>
+    <div class="mkt-summary" id="mkt-summary"></div>
+    <div class="event-grid" id="event-grid"></div>
+  </section>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// i18n — 3 LANGUAGES
+// ═══════════════════════════════════════════
+let LANG='vi';
+const T={
+  vi:{
+    hdrTitle:'OWAY QUY NHƠN — Báo Cáo Tháng 5/2026',
+    hdrSub:'Nguồn: OWAY QUY NHƠN_BÁO CÁO THÁNG 5.xlsx',
+    hdrDate:'Tháng 5/2026',
+    nav:['Tổng Quan','Phân Tích NVKD','Kho Xe','Marketing'],
+    sec1:'Báo Cáo Tổng Quan',period:'Tháng 5 • 2026',
+    sec2:'Phân Tích Từng Tư Vấn Bán Hàng',
+    sec3:'Kho Xe Showroom',sec4:'Sự Kiện Marketing Tháng 5/2026',
+    kpis:['Tổng Lead','Lái Thử','Đặt Cọc','Hóa Đơn'],
+    kpiSub:['khách hàng tháng 5','lượt lái thử','đơn đặt cọc','xe đã xuất HĐ'],
+    arrTxt:['Lead → TD','TD → Đặt cọc','Cọc → HĐ'],
+    tLeadModel:'Lead theo dòng xe',tLeadStatus:'Trạng thái khách hàng',
+    tLeadSource:'Nguồn khách',tTdEvent:'Lái thử theo sự kiện',
+    tInvModel:'Hóa đơn theo dòng xe',tInvList:'Chi tiết hóa đơn tháng 5',
+    inv2Cols:['Khách hàng','Tỉnh thành','Dòng xe','Phiên bản','Màu','TVBH','Ngày HĐ'],
+    tSpTableTitle:'Bảng so sánh hiệu suất NVKD',
+    tSpChartTitle:'Biểu đồ so sánh Lead / Lái thử / Cọc / HĐ',
+    spCols:['#','NVKD','Lead','Lái thử','Đặt cọc','Hóa đơn','L→TD','TD→Cọc','Cọc→HĐ','L→HĐ'],
+    khoBadge:'25/05/2026',tKhoTitle:'Chi tiết xe tồn kho',
+    khoCols:['Dòng xe','Phiên bản','Màu','VIN','Ngày về','Số ngày','Năm SX','Trạng thái'],
+    khoSumLabels:['Tổng xe tồn','Đã Booking','Sẵn kho'],
+    tagKho:'Sẵn kho',tagBook:'Booking',
+    days:d=>d+' ngày',
+    mktSumLabels:['Tổng sự kiện','Khách tham dự','Lượt lái thử','Hợp đồng'],
+    eStatLabels:['Tham dự','Lái thử','Hợp đồng','Chi phí'],
+    free:'Miễn phí',
+    statusLabels:{'Cold':'Lạnh','Warm':'Ấm','Hot':'Nóng'},
+    sourceLabels:{
+      'Online Sales (Facebook,tiktok, web...)':'Online Sales',
+      'Online MKT SR (Facebook,tiktok, web...)':'Online MKT',
+      'Event':'Sự kiện','Showroom (walk in)':'Đến Showroom','Networking':'Networking'
+    },
+    evtTypeLabels:{
+      'Sự kiện lái thử':'Sự kiện lái thử',
+      'Sự kiện 5+1':'Sự kiện 5+1',
+      'Trưng bày & lái thử (Pickleball)':'Trưng bày & lái thử',
+      'Rửa xe miễn phí':'Rửa xe miễn phí',
+    },
+    imgHint:'📁 Copy ảnh vào images/ để hiển thị',
+  },
+  en:{
+    hdrTitle:'OWAY QUY NHON — May 2026 Report',
+    hdrSub:'Source: OWAY QUY NHON_MAY REPORT.xlsx',
+    hdrDate:'May 2026',
+    nav:['Overview','Salesperson Analysis','Inventory','Marketing'],
+    sec1:'Monthly Overview',period:'May • 2026',
+    sec2:'Individual Salesperson Performance',
+    sec3:'Showroom Inventory',sec4:'May 2026 Marketing Events',
+    kpis:['Total Leads','Test Drives','Deposits','Invoices'],
+    kpiSub:['customers in May','test drives','deposit orders','cars invoiced'],
+    arrTxt:['Lead → TD','TD → Deposit','Dep → Invoice'],
+    tLeadModel:'Leads by Model',tLeadStatus:'Customer Status',
+    tLeadSource:'Lead Source',tTdEvent:'Test Drives by Event',
+    tInvModel:'Invoices by Model',tInvList:'May Invoice Details',
+    inv2Cols:['Customer','Province','Model','Variant','Color','Salesperson','Invoice Date'],
+    tSpTableTitle:'Salesperson Performance Comparison',
+    tSpChartTitle:'Lead / Test Drive / Deposit / Invoice Comparison',
+    spCols:['#','Salesperson','Lead','Test Drive','Deposit','Invoice','L→TD','TD→Dep','Dep→Inv','L→Inv'],
+    khoBadge:'25/05/2026',tKhoTitle:'Inventory Details',
+    khoCols:['Model','Variant','Color','VIN','Arrival','Days','Year','Status'],
+    khoSumLabels:['Total Cars','Booked','Available'],
+    tagKho:'Available',tagBook:'Booked',
+    days:d=>d+' days',
+    mktSumLabels:['Total Events','Total Attendees','Test Drives','Contracts'],
+    eStatLabels:['Attendees','Test Drives','Contracts','Cost'],
+    free:'Free',
+    statusLabels:{'Cold':'Cold','Warm':'Warm','Hot':'Hot'},
+    sourceLabels:{
+      'Online Sales (Facebook,tiktok, web...)':'Online Sales',
+      'Online MKT SR (Facebook,tiktok, web...)':'Online MKT',
+      'Event':'Event','Showroom (walk in)':'Walk-in','Networking':'Networking'
+    },
+    evtTypeLabels:{
+      'Sự kiện lái thử':'Test Drive Event',
+      'Sự kiện 5+1':'5+1 Promo Event',
+      'Trưng bày & lái thử (Pickleball)':'Display & Test Drive',
+      'Rửa xe miễn phí':'Free Car Wash',
+    },
+    imgHint:'📁 Copy photos to images/ folder',
+  },
+  zh:{
+    hdrTitle:'OWAY QUY NHON — 2026年5月报告',
+    hdrSub:'数据来源：5月报告.xlsx',
+    hdrDate:'2026年5月',
+    nav:['总览','销售顾问分析','车辆库存','营销活动'],
+    sec1:'月度总体报告',period:'2026年 • 5月',
+    sec2:'各销售顾问绩效分析',
+    sec3:'展厅车辆库存',sec4:'2026年5月营销活动',
+    kpis:['潜在客户','试驾','订金','成交开票'],
+    kpiSub:['5月客户总数','试驾次数','订金单数','成交开票数'],
+    arrTxt:['潜客→试驾','试驾→订金','订金→成交'],
+    tLeadModel:'按车型分潜客',tLeadStatus:'客户状态',
+    tLeadSource:'客户来源',tTdEvent:'按活动试驾',
+    tInvModel:'按车型成交',tInvList:'5月成交明细',
+    inv2Cols:['客户','省份','车型','配置','颜色','销售顾问','开票日期'],
+    tSpTableTitle:'销售顾问绩效对比',
+    tSpChartTitle:'潜客 / 试驾 / 订金 / 成交 对比图',
+    spCols:['#','销售顾问','潜客','试驾','订金','成交','潜客→试驾','试驾→订金','订金→成交','综合转化'],
+    khoBadge:'2026/05/25',tKhoTitle:'库存明细',
+    khoCols:['车型','配置','颜色','车架号','到店日期','库存天数','生产年份','状态'],
+    khoSumLabels:['库存总量','已预订','现货'],
+    tagKho:'现货',tagBook:'已预订',
+    days:d=>d+'天',
+    mktSumLabels:['活动场次','参与总人数','试驾人数','签约数'],
+    eStatLabels:['参与人数','试驾','合同','费用'],
+    free:'免费',
+    statusLabels:{'Cold':'冷客户','Warm':'温客户','Hot':'热客户'},
+    sourceLabels:{
+      'Online Sales (Facebook,tiktok, web...)':'线上销售',
+      'Online MKT SR (Facebook,tiktok, web...)':'线上营销',
+      'Event':'活动','Showroom (walk in)':'到店','Networking':'人脉'
+    },
+    evtTypeLabels:{
+      'Sự kiện lái thử':'试驾活动',
+      'Sự kiện 5+1':'5+1促销活动',
+      'Trưng bày & lái thử (Pickleball)':'展示试驾活动',
+      'Rửa xe miễn phí':'免费洗车',
+    },
+    imgHint:'📁 请将图片放入 images/ 文件夹',
+  }
+};
+function L(){return T[LANG];}
+
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+const DATA={
+  kpi:{lead:221,td:116,dep:9,inv:9},
+  leadModel:{'BYD SEALION 6':60,'BYD DOLPHIN':37,'BYD M6':29,'BYD DOLPHIN 2026':27,'BYD M9':25,'BYD ATTO 2':18,'BYD SEAL 5':17,'BYD ATTO 3':4,'BYD SEALION 8':4},
+  leadStatus:{'Cold':208,'Warm':8,'Hot':5},
+  leadSource:{
+    'Online Sales (Facebook,tiktok, web...)':148,
+    'Online MKT SR (Facebook,tiktok, web...)':33,
+    'Event':25,'Showroom (walk in)':12,'Networking':3
+  },
+  tdModel:{'BYD SEALION 6':39,'BYD DOLPHIN 2026':29,'BYD M9':19,'BYD M6':12,'BYD ATTO 2':9,'BYD SEAL 5':8},
+  tdEvent:{'Showroom':68,'Sự kiện 5+1 (16/05)':22,'Riverside Coffee (09/05)':20,'Pickleball (24/05)':6},
+  invModel:{'BYD DOLPHIN 2026':5,'BYD SEALION 6':2,'2024 BYD ATTO 3':1,'BYD SEAL 5':1},
+  invDetail:[
+    {buyer:'Nguyễn Thị Thanh Thủy',prov:'Bình Định',model:'BYD SEALION 6',variant:'Premium',color:'Arctic White',sp:'NGUYỄN CÔNG DANH',date:'31/05/2026'},
+    {buyer:'Hồ Văn Luân',prov:'Bình Định',model:'BYD DOLPHIN 2026',variant:'Dynamic',color:'Ski White',sp:'LÊ THỊ ANH VI',date:'31/05/2026'},
+    {buyer:'TM&SX Tân Hưng Phát',prov:'Bình Định',model:'BYD DOLPHIN 2026',variant:'Dynamic',color:'Harbour Grey',sp:'PHẠM PHƯƠNG LIÊN',date:'30/05/2026'},
+    {buyer:'Bùi Huy Tiến',prov:'Bình Định',model:'2024 BYD ATTO 3',variant:'Dynamic',color:'Cosmos Black',sp:'LÊ THỊ ANH VI',date:'28/05/2026'},
+    {buyer:'TNHH Đại Hùng',prov:'Bình Định',model:'BYD SEALION 6',variant:'Premium',color:'Arctic White',sp:'TRẦN PHAN HÙNG VŨ',date:'27/05/2026'},
+    {buyer:'Nguyễn Công Trường',prov:'Quảng Ngãi',model:'BYD DOLPHIN 2026',variant:'Dynamic',color:'Cosmos Black',sp:'LÊ THỊ ANH VI',date:'20/05/2026'},
+    {buyer:'Nguyễn Xuân Kha',prov:'Bình Định',model:'BYD DOLPHIN 2026',variant:'Dynamic',color:'Ski White',sp:'LÊ THỊ ANH VI',date:'15/05/2026'},
+    {buyer:'CP Hoàn Cầu',prov:'Bình Định',model:'BYD DOLPHIN 2026',variant:'Dynamic',color:'Atlantis Grey',sp:'TRẦN PHAN HÙNG VŨ',date:'15/05/2026'},
+    {buyer:'Trương Anh Tiến',prov:'Bình Định',model:'BYD SEAL 5',variant:'Premium',color:'Aurora White',sp:'TRẦN PHAN HÙNG VŨ',date:'11/05/2026'},
+  ],
+  sp:[
+    {name:'LÊ THỊ ANH VI',    short:'ANH VI',  lead:66,td:26,dep:3,inv:4},
+    {name:'NGUYỄN QUỐC ĐẠT', short:'QUỐC ĐẠT',lead:54,td:30,dep:1,inv:0},
+    {name:'PHẠM PHƯƠNG LIÊN', short:'P.LIÊN',  lead:48,td:20,dep:1,inv:1},
+    {name:'NGUYỄN CÔNG DANH', short:'C.DANH',  lead:29,td:20,dep:2,inv:1},
+    {name:'TRẦN PHAN HÙNG VŨ',short:'HÙNG VŨ', lead:22,td:20,dep:2,inv:3},
+    {name:'LÊ THANH NAM',     short:'T.NAM',   lead:2, td:0, dep:0,inv:0},
+  ],
+  kho:[
+    {model:'BYD M6 / eMAX 7',  variant:'Standard',color:'Crystal White',vin:'LC0CE4CB6S0561055', days:97,year:2025,status:'Kho'},
+    {model:'BYD M6 / eMAX 7',  variant:'Standard',color:'Crystal White',vin:'LC0CE4CB8T0051579', days:49,year:2026,status:'Booking'},
+    {model:'BYD SEALION 6',    variant:'Dynamic', color:'Arctic White', vin:'LGXC74C4XSG035432',days:49,year:2025,status:'Kho'},
+    {model:'BYD SEAL 5',       variant:'Premium', color:'Harbour Grey', vin:'LC0C76C44SG037451', days:34,year:2025,status:'Kho'},
+    {model:'BYD SEALION 6',    variant:'Premium', color:'Arctic White', vin:'LGXC74C40TG013327',days:18,year:2026,status:'Booking'},
+    {model:'BYD SEALION 6',    variant:'Premium', color:'Arctic White', vin:'LGXC74C48TG013169',days:18,year:2026,status:'Kho'},
+    {model:'BYD SEALION 6',    variant:'Premium', color:'Arctic White', vin:'LGXC74C46TG013347',days:18,year:2026,status:'Kho'},
+    {model:'2026 BYD DOLPHIN', variant:'Dynamic', color:'Atlantis Grey',vin:'LC0CE4CC5TG017275',days:1, year:2026,status:'Booking'},
+  ],
+  marketing:[
+    {date:'09/05/2026',type:'Sự kiện lái thử',loc:'Đại Phú Gia — TP.Quy Nhơn',attend:18,td:18,contracts:0,cost:1982860,img:'images/event1.jpg'},
+    {date:'16/05/2026',type:'Sự kiện 5+1',loc:'Showroom BYD Oway Quy Nhơn',attend:45,td:25,contracts:1,cost:19514640,img:'images/event2.jpg'},
+    {date:'24/05/2026',type:'Trưng bày & lái thử (Pickleball)',loc:'Giải Pickleball — TP.Quy Nhơn',attend:40,td:7,contracts:0,cost:2678400,img:'images/event3.jpg'},
+    {date:'05/05 – 31/05/2026',type:'Rửa xe miễn phí',loc:'Showroom BYD Oway Quy Nhơn',attend:10,td:2,contracts:0,cost:0,img:'images/event4.jpg'},
+  ]
+};
+
+const MC={'BYD SEALION 6':'#e60012','BYD DOLPHIN 2026':'#3498db','BYD DOLPHIN':'#5dade2','BYD M6':'#00c17c','BYD M9':'#9b59b6','BYD ATTO 2':'#f39c12','BYD SEAL 5':'#1abc9c','BYD ATTO 3':'#e74c3c','2024 BYD ATTO 3':'#e74c3c','BYD SEALION 8':'#2ecc71','2026 BYD DOLPHIN':'#3498db'};
+
+// ═══════════════════════════════════════════
+// CHART INSTANCES
+// ═══════════════════════════════════════════
+let charts={};
+function destroyAll(){Object.values(charts).forEach(c=>{try{c.destroy()}catch(e){}});charts={};}
+
+// ═══════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════
+function pct(a,b){return b===0?'—':(a/b*100).toFixed(1)+'%';}
+function rateChip(val){
+  const n=parseFloat(val);
+  if(val==='—')return `<span style="color:var(--sub)">—</span>`;
+  const cls=n>=50?'rate-hi':n>=20?'rate-mid':'rate-lo';
+  return `<span class="rate-chip ${cls}">${val}</span>`;
+}
+function fmt(n){return n===0?'<span style="color:var(--sub)">—</span>':n;}
+function fmtCost(n){
+  if(n===0)return L().free;
+  return (n/1000000).toFixed(2)+'M ₫';
+}
+function spRank(i){
+  if(i===0)return '<span class="rank rank-1">①</span>';
+  if(i===1)return '<span class="rank rank-2">②</span>';
+  if(i===2)return '<span class="rank rank-3">③</span>';
+  return `<span style="color:var(--sub);font-size:11px;margin-right:6px">${i+1}</span>`;
+}
+
+// ═══════════════════════════════════════════
+// RENDER NAV
+// ═══════════════════════════════════════════
+function renderNav(){
+  const ids=['sec-overview','sec-sp','sec-inv','sec-mkt'];
+  document.getElementById('nav-bar').innerHTML = L().nav.map((n,i)=>
+    `<button class="nav-btn" onclick="scrollTo('${ids[i]}',this)">${n}</button>`
+  ).join('');
+}
+function scrollTo(id,btn){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+// ═══════════════════════════════════════════
+// RENDER STATIC TEXT
+// ═══════════════════════════════════════════
+function applyText(){
+  const lv=L();
+  document.getElementById('hdr-title').textContent=lv.hdrTitle;
+  document.getElementById('hdr-sub').textContent=lv.hdrSub;
+  document.getElementById('hdr-date').textContent=lv.hdrDate;
+  document.getElementById('t-sec1').textContent=lv.sec1;
+  document.getElementById('t-period').textContent=lv.period;
+  document.getElementById('t-sec2').textContent=lv.sec2;
+  document.getElementById('t-sec3').textContent=lv.sec3;
+  document.getElementById('t-sec4').textContent=lv.sec4;
+  document.getElementById('t-lead-model').textContent=lv.tLeadModel;
+  document.getElementById('t-lead-status').textContent=lv.tLeadStatus;
+  document.getElementById('t-lead-source').textContent=lv.tLeadSource;
+  document.getElementById('t-td-event').textContent=lv.tTdEvent;
+  document.getElementById('t-inv-model').textContent=lv.tInvModel;
+  document.getElementById('t-inv-list').textContent=lv.tInvList;
+  document.getElementById('t-sp-table-title').textContent=lv.tSpTableTitle;
+  document.getElementById('t-sp-chart-title').textContent=lv.tSpChartTitle;
+  document.getElementById('t-kho-badge').textContent=lv.khoBadge;
+  document.getElementById('t-kho-title').textContent=lv.tKhoTitle;
+}
+
+// ═══════════════════════════════════════════
+// RENDER FUNNEL
+// ═══════════════════════════════════════════
+function renderFunnel(){
+  const lv=L();
+  const {lead,td,dep,inv}=DATA.kpi;
+  const items=[
+    {n:lead, label:lv.kpis[0], sub:lv.kpiSub[0], color:'#e60012'},
+    {n:td,   label:lv.kpis[1], sub:lv.kpiSub[1], color:'#f39c12'},
+    {n:dep,  label:lv.kpis[2], sub:lv.kpiSub[2], color:'#3498db'},
+    {n:inv,  label:lv.kpis[3], sub:lv.kpiSub[3], color:'#00c17c'},
+  ];
+  const rates=[pct(td,lead),pct(dep,td),pct(inv,dep)];
+  let html='';
+  items.forEach((it,i)=>{
+    html+=`<div class="fcard" style="--accent:${it.color}">
+      <div class="fnum" style="color:${it.color}">${it.n.toLocaleString()}</div>
+      <div class="flabel" style="font-weight:700;color:var(--text);margin-top:4px">${it.label}</div>
+      <div class="flabel">${it.sub}</div>
+    </div>`;
+    if(i<3) html+=`<div class="farrow">
+      <div class="farrow-icon">→</div>
+      <div class="farrow-rate">${rates[i]}</div>
+      <div style="font-size:9px;color:var(--sub);margin-top:3px">${lv.arrTxt[i]}</div>
+    </div>`;
+  });
+  document.getElementById('funnel-row').innerHTML=html;
+}
+
+// ═══════════════════════════════════════════
+// RENDER CHARTS
+// ═══════════════════════════════════════════
+function mkChart(id,cfg){if(charts[id])charts[id].destroy();charts[id]=new Chart(document.getElementById(id),cfg);}
+const co='#888',gridC='#1e1e1e';
+
+function renderLeadModel(){
+  const lv=L();
+  const entries=Object.entries(DATA.leadModel).sort((a,b)=>b[1]-a[1]);
+  const labels=entries.map(([k])=>k.replace('BYD ','').replace('2024 BYD ','').replace('2026 BYD ',''));
+  const vals=entries.map(([,v])=>v);
+  const colors=entries.map(([k])=>MC[k]||'#555');
+  mkChart('cLeadModel',{type:'bar',data:{labels,datasets:[{data:vals,backgroundColor:colors,borderRadius:5,barPercentage:.7}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.raw} ${lv.kpis[0].toLowerCase()}`}}},
+      scales:{x:{ticks:{color:co,font:{size:10}},grid:{color:gridC}},y:{ticks:{color:co,font:{size:11}},grid:{display:false}}}}});
+}
+
+function renderLeadStatus(){
+  const lv=L();
+  const labels=Object.keys(DATA.leadStatus).map(k=>lv.statusLabels[k]||k);
+  const vals=Object.values(DATA.leadStatus);
+  const colors=['#4a90d9','#f39c12','#e60012'];
+  mkChart('cLeadStatus',{type:'doughnut',data:{labels,datasets:[{data:vals,backgroundColor:colors,borderWidth:2,borderColor:'#141414'}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'60%',
+      plugins:{legend:{labels:{color:co,font:{size:11}},position:'bottom'},
+        tooltip:{callbacks:{label:c=>` ${c.label}: ${c.raw} (${pct(c.raw,DATA.kpi.lead)})`}}}}});
+}
+
+function renderLeadSource(){
+  const lv=L();
+  const labels=Object.keys(DATA.leadSource).map(k=>lv.sourceLabels[k]||k);
+  const vals=Object.values(DATA.leadSource);
+  const colors=['#3498db','#9b59b6','#f39c12','#00c17c','#1abc9c'];
+  mkChart('cLeadSource',{type:'doughnut',data:{labels,datasets:[{data:vals,backgroundColor:colors,borderWidth:2,borderColor:'#141414'}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'60%',
+      plugins:{legend:{labels:{color:co,font:{size:10}},position:'bottom'},
+        tooltip:{callbacks:{label:c=>` ${c.label}: ${c.raw}`}}}}});
+}
+
+function renderTdEvent(){
+  const entries=Object.entries(DATA.tdEvent).sort((a,b)=>b[1]-a[1]);
+  const labels=entries.map(([k])=>k);
+  const vals=entries.map(([,v])=>v);
+  const colors=['#e60012','#f39c12','#3498db','#9b59b6'];
+  mkChart('cTdEvent',{type:'doughnut',data:{labels,datasets:[{data:vals,backgroundColor:colors,borderWidth:2,borderColor:'#141414'}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'55%',
+      plugins:{legend:{labels:{color:co,font:{size:10}},position:'right'},
+        tooltip:{callbacks:{label:c=>` ${c.label}: ${c.raw}`}}}}});
+}
+
+function renderInvModel(){
+  const lv=L();
+  const entries=Object.entries(DATA.invModel).sort((a,b)=>b[1]-a[1]);
+  const labels=entries.map(([k])=>k.replace('BYD ','').replace('2024 BYD ',''));
+  const vals=entries.map(([,v])=>v);
+  const colors=entries.map(([k])=>MC[k]||MC['2024 BYD ATTO 3']||'#555');
+  mkChart('cInvModel',{type:'bar',data:{labels,datasets:[{data:vals,backgroundColor:colors,borderRadius:8,barPercentage:.6}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.raw} xe`}}},
+      scales:{x:{ticks:{color:co,font:{size:11}},grid:{color:gridC}},
+        y:{ticks:{color:co,font:{size:10},stepSize:1},grid:{color:gridC}}}}});
+}
+
+function renderSPChart(){
+  const lv=L();
+  const labels=DATA.sp.map(s=>s.short);
+  mkChart('cSP',{type:'bar',
+    data:{labels,datasets:[
+      {label:lv.kpis[0],data:DATA.sp.map(s=>s.lead),backgroundColor:'rgba(230,0,18,.7)',borderRadius:4,barPercentage:.55,categoryPercentage:.8},
+      {label:lv.kpis[1],data:DATA.sp.map(s=>s.td),  backgroundColor:'rgba(243,156,18,.7)',borderRadius:4,barPercentage:.55,categoryPercentage:.8},
+      {label:lv.kpis[2],data:DATA.sp.map(s=>s.dep), backgroundColor:'rgba(52,152,219,.7)', borderRadius:4,barPercentage:.55,categoryPercentage:.8},
+      {label:lv.kpis[3],data:DATA.sp.map(s=>s.inv), backgroundColor:'rgba(0,193,124,.9)',  borderRadius:4,barPercentage:.55,categoryPercentage:.8},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{labels:{color:co,font:{size:11}},position:'top'}},
+      scales:{x:{ticks:{color:co,font:{size:11}},grid:{color:gridC}},
+        y:{ticks:{color:co,font:{size:10},stepSize:5},grid:{color:gridC}}}}});
+}
+
+// ═══════════════════════════════════════════
+// RENDER INVOICE LIST
+// ═══════════════════════════════════════════
+function renderInvList(){
+  const lv=L();
+  document.getElementById('inv2-thead').innerHTML=lv.inv2Cols.map(c=>`<th>${c}</th>`).join('');
+  document.getElementById('inv2-tbody').innerHTML=DATA.invDetail.map(r=>`<tr>
+    <td style="font-weight:600">${r.buyer}</td>
+    <td class="muted" style="color:var(--sub)">${r.prov}</td>
+    <td>${r.model.replace('BYD ','').replace('2024 BYD ','').replace('2026 BYD ','')}</td>
+    <td style="color:var(--sub)">${r.variant}</td>
+    <td style="color:var(--sub)">${r.color}</td>
+    <td style="color:#f39c12;font-weight:600">${r.sp.split(' ').slice(-2).join(' ')}</td>
+    <td style="color:var(--green)">${r.date}</td>
+  </tr>`).join('');
+}
+
+// ═══════════════════════════════════════════
+// RENDER SP TABLE
+// ═══════════════════════════════════════════
+function renderSPTable(){
+  const lv=L();
+  document.getElementById('sp-thead').innerHTML=lv.spCols.map(c=>`<th>${c}</th>`).join('');
+  const sorted=[...DATA.sp].sort((a,b)=>b.inv-a.inv||b.dep-a.dep);
+  document.getElementById('sp-tbody').innerHTML=sorted.map((s,i)=>{
+    const lTD=pct(s.td,s.lead), tDep=pct(s.dep,s.td), dInv=pct(s.inv,s.dep), lInv=pct(s.inv,s.lead);
+    return `<tr>
+      <td>${spRank(i)}</td>
+      <td><strong>${s.short}</strong><div style="font-size:10px;color:var(--sub)">${s.name}</div></td>
+      <td>${s.lead}</td>
+      <td>${fmt(s.td)}</td>
+      <td>${fmt(s.dep)}</td>
+      <td style="color:${s.inv>0?'var(--green)':'var(--sub)'}"><strong>${fmt(s.inv)}</strong></td>
+      <td>${rateChip(lTD)}</td>
+      <td>${rateChip(tDep)}</td>
+      <td>${rateChip(dInv)}</td>
+      <td>${rateChip(lInv)}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════
+// RENDER INVENTORY
+// ═══════════════════════════════════════════
+function renderKho(){
+  const lv=L();
+  const total=DATA.kho.length, booked=DATA.kho.filter(r=>r.status==='Booking').length, avail=total-booked;
+  document.getElementById('kho-summary').innerHTML=[
+    {n:total,l:lv.khoSumLabels[0],c:'#e60012'},
+    {n:booked,l:lv.khoSumLabels[1],c:'#f39c12'},
+    {n:avail,l:lv.khoSumLabels[2],c:'#00c17c'}
+  ].map(({n,l,c})=>`<div class="msum-card"><div class="msum-n" style="color:${c}">${n}</div><div class="msum-l">${l}</div></div>`).join('');
+
+  document.getElementById('kho-thead').innerHTML=lv.khoCols.map(c=>`<th>${c}</th>`).join('');
+  document.getElementById('kho-tbody').innerHTML=DATA.kho.map(r=>{
+    const ac=r.days>60?'age-bad':r.days>30?'age-warn':'age-ok';
+    const tag=r.status==='Kho'
+      ?`<span class="tag tag-kho">${lv.tagKho}</span>`
+      :`<span class="tag tag-bk">${lv.tagBook}</span>`;
+    return `<tr>
+      <td><strong>${r.model.replace('BYD ','').replace('2026 BYD ','')}</strong></td>
+      <td style="color:var(--sub)">${r.variant}</td>
+      <td style="color:var(--sub)">${r.color}</td>
+      <td style="font-family:monospace;font-size:11px;color:var(--sub)">${r.vin.slice(-10)}</td>
+      <td style="color:var(--sub)">${r.days===1?'31/05/2026':''}</td>
+      <td class="${ac}">${lv.days(r.days)}</td>
+      <td style="color:var(--sub)">${r.year}</td>
+      <td>${tag}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════
+// RENDER MARKETING
+// ═══════════════════════════════════════════
+function renderMarketing(){
+  const lv=L();
+  const totAttend=DATA.marketing.reduce((a,b)=>a+b.attend,0);
+  const totTD=DATA.marketing.reduce((a,b)=>a+b.td,0);
+  const totContract=DATA.marketing.reduce((a,b)=>a+b.contracts,0);
+  const totCost=DATA.marketing.reduce((a,b)=>a+b.cost,0);
+  document.getElementById('mkt-summary').innerHTML=[
+    {n:DATA.marketing.length,l:lv.mktSumLabels[0],c:'#e60012'},
+    {n:totAttend,l:lv.mktSumLabels[1],c:'#f39c12'},
+    {n:totTD,l:lv.mktSumLabels[2],c:'#3498db'},
+    {n:totContract,l:lv.mktSumLabels[3],c:'#00c17c'},
+  ].map(({n,l,c})=>`<div class="msum-card"><div class="msum-n" style="color:${c}">${n}</div><div class="msum-l">${l}</div></div>`).join('');
+
+  document.getElementById('event-grid').innerHTML=DATA.marketing.map((ev,i)=>{
+    const etype=lv.evtTypeLabels[ev.type]||ev.type;
+    const imgHtml=`<img class="ecard-img" src="${ev.img}" alt="${etype}"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="ecard-img-ph" style="display:none">📷</div>`;
+    return `<div class="ecard">
+      ${imgHtml}
+      <div class="ecard-body">
+        <div class="ecard-date">${ev.date}</div>
+        <div class="ecard-name">${etype}</div>
+        <div class="ecard-loc">📍 ${ev.loc}</div>
+        <div class="ecard-stats">
+          <div class="estat"><div class="estat-n" style="color:#f39c12">${ev.attend}</div><div class="estat-l">${lv.eStatLabels[0]}</div></div>
+          <div class="estat"><div class="estat-n" style="color:#3498db">${ev.td}</div><div class="estat-l">${lv.eStatLabels[1]}</div></div>
+          <div class="estat"><div class="estat-n" style="color:#00c17c">${ev.contracts}</div><div class="estat-l">${lv.eStatLabels[2]}</div></div>
+          <div class="estat"><div class="estat-n" style="color:#e60012;font-size:13px">${fmtCost(ev.cost)}</div><div class="estat-l">${lv.eStatLabels[3]}</div></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════
+// SET LANGUAGE
+// ═══════════════════════════════════════════
+function setLang(lang){
+  LANG=lang;
+  ['vi','en','zh'].forEach(l=>document.getElementById('l-'+l).classList.toggle('on',l===lang));
+  document.documentElement.lang=lang;
+  destroyAll();
+  applyText();
+  renderNav();
+  renderFunnel();
+  renderLeadModel();
+  renderLeadStatus();
+  renderLeadSource();
+  renderTdEvent();
+  renderInvModel();
+  renderInvList();
+  renderSPTable();
+  renderSPChart();
+  renderKho();
+  renderMarketing();
+}
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+Chart.defaults.color='#777';
+Chart.defaults.borderColor='#1e1e1e';
+Chart.defaults.font.family="'Segoe UI',Arial,'PingFang SC','Microsoft YaHei',sans-serif";
+setLang('vi');
+</script>
+</body>
+</html>
