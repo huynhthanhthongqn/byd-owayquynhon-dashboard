@@ -108,8 +108,12 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,'PingFa
 @media(max-width:700px){.event-grid{grid-template-columns:1fr}}
 .ecard{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color .2s}
 .ecard:hover{border-color:rgba(230,0,18,.4)}
-.ecard-img{width:100%;height:180px;object-fit:cover;background:var(--card2);display:block}
-.ecard-img-ph{width:100%;height:180px;background:var(--card2);display:flex;align-items:center;justify-content:center;color:var(--border);font-size:40px;cursor:default}
+.ecard-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:3px;background:#000;max-height:200px}
+.ecard-gallery::-webkit-scrollbar{height:3px}
+.ecard-gallery::-webkit-scrollbar-thumb{background:#333;border-radius:2px}
+.ecard-gallery img{height:200px;min-width:260px;max-width:320px;object-fit:cover;scroll-snap-align:start;flex-shrink:0;cursor:pointer;transition:opacity .2s}
+.ecard-gallery img:hover{opacity:.85}
+.ecard-img-ph{width:100%;height:160px;background:var(--card2);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--sub);font-size:32px;gap:8px}
 .ecard-body{padding:14px 16px}
 .ecard-date{font-size:10px;color:var(--red);font-weight:700;letter-spacing:.5px;margin-bottom:5px}
 .ecard-name{font-size:14px;font-weight:700;color:#fff;margin-bottom:3px}
@@ -127,6 +131,11 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,'PingFa
 /* MINI CHART LABEL */
 .chart-wrap{position:relative}
 
+/* LIGHTBOX */
+.lb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;align-items:center;justify-content:center;cursor:zoom-out}
+.lb-overlay.show{display:flex}
+.lb-overlay img{max-width:92vw;max-height:90vh;object-fit:contain;border-radius:6px;box-shadow:0 8px 40px rgba(0,0,0,.6)}
+.lb-close{position:fixed;top:16px;right:20px;color:#fff;font-size:28px;cursor:pointer;background:rgba(0,0,0,.5);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;line-height:1}
 /* SCROLLBAR */
 ::-webkit-scrollbar{width:5px;height:5px}
 ::-webkit-scrollbar-track{background:#0d0d0d}
@@ -134,6 +143,12 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,'PingFa
 </style>
 </head>
 <body>
+
+<!-- LIGHTBOX -->
+<div class="lb-overlay" id="lightbox" onclick="closeLightbox()">
+  <span class="lb-close" onclick="closeLightbox()">✕</span>
+  <img src="" alt="photo">
+</div>
 
 <!-- HEADER -->
 <div class="hdr">
@@ -393,10 +408,13 @@ const DATA={
     {model:'2026 BYD DOLPHIN', variant:'Dynamic', color:'Atlantis Grey',vin:'LC0CE4CC5TG017275',days:1, year:2026,status:'Booking'},
   ],
   marketing:[
-    {date:'09/05/2026',type:'Sự kiện lái thử',loc:'Đại Phú Gia — TP.Quy Nhơn',attend:18,td:18,contracts:0,cost:1982860,img:'images/event1.jpg'},
-    {date:'16/05/2026',type:'Sự kiện 5+1',loc:'Showroom BYD Oway Quy Nhơn',attend:45,td:25,contracts:1,cost:19514640,img:'images/event2.jpg'},
-    {date:'24/05/2026',type:'Trưng bày & lái thử (Pickleball)',loc:'Giải Pickleball — TP.Quy Nhơn',attend:40,td:7,contracts:0,cost:2678400,img:'images/event3.jpg'},
-    {date:'05/05 – 31/05/2026',type:'Rửa xe miễn phí',loc:'Showroom BYD Oway Quy Nhơn',attend:10,td:2,contracts:0,cost:0,img:'images/event4.jpg'},
+    {date:'09/05/2026',type:'Sự kiện lái thử',loc:'Đại Phú Gia — TP.Quy Nhơn',attend:18,td:18,contracts:0,cost:1982860,
+     imgs:['images/2aOboQWjpVYG9Bbcy23flgNy3Uq4bUbbEAipMtZg.jpg','images/2aOboQWjpXu69DWguqtkSXtWonrYEITlcbuYYiX2.jpg','images/2aOboQXQjYUgVWpTevFXht6I0AT3qgTh75sSEeGm.jpg','images/2aOboQXQjZDWyf4lzGHtZ9Tmsjqpygor6EwDMN9M.jpg','images/2aOboQXQjcevvYQcheEvsR95fEaUbErvOkLlIxea.jpg']},
+    {date:'16/05/2026',type:'Sự kiện 5+1',loc:'Showroom BYD Oway Quy Nhơn',attend:45,td:25,contracts:1,cost:19514640,
+     imgs:['images/z7889495679679_1e3cf147857a91a8ac111120c02c0e4c.jpg','images/z7889495688554_8f2ffb93173879fb76421f4878cec286.jpg','images/z7889495689557_f90cad3e84fdfd9d755a2eec6acfd11a.jpg','images/z7889495695215_d241f1035a26cfbbb91956a07ed39c5e.jpg','images/z7889495707230_e986aca10d2a92aba1d71cbe6481e493.jpg','images/z7889495711396_61d17dd3a693a3ebeec1aee2aadceb72.jpg','images/z7889495722501_9a3681eb1d315b83495159bff16a4ab2.jpg','images/z7889495725770_3b375073bb256e50c885d0bb8c5814ba.jpg','images/z7889495846106_b13600e1b3c6362a6f5eaa75ef2a86f9.jpg']},
+    {date:'24/05/2026',type:'Trưng bày & lái thử (Pickleball)',loc:'Giải Pickleball — TP.Quy Nhơn',attend:40,td:7,contracts:0,cost:2678400,
+     imgs:['images/z7889504791891_7117acc808b0d18d63696d26279b07f3.jpg','images/z7889504800897_01d958918d81052429ccd0ae77583936.jpg','images/z7889504804611_e3fad4a6a9af0c167b479b02898006d6.jpg','images/z7889504813629_4ee07f7c91abe03866a88c5748e6b426.jpg','images/z7889504813932_b727cb27c8e677a468afd2b4c844f50e.jpg','images/z7889504822939_1e4daf46ab48661ee02e6c7e5a46190e.jpg','images/z7889504836232_d52b313cc5bcc6f0c927f4652dd3f530.jpg','images/z7889504843496_9d3cd6e51a78828d1845ed77b507a273.jpg','images/z7889504848049_d0a9d7485b7fa332ea9438dfa259f430.jpg','images/z7889504857310_33d3b585ccafc49f1e6c384638acc037.jpg','images/z7889504862597_4b9f0d15a50b0a3cf36aeb9e833d394a.jpg']},
+    {date:'05/05 – 31/05/2026',type:'Rửa xe miễn phí',loc:'Showroom BYD Oway Quy Nhơn',attend:10,td:2,contracts:0,cost:0,imgs:[]},
   ]
 };
 
@@ -669,11 +687,18 @@ function renderMarketing(){
 
   document.getElementById('event-grid').innerHTML=DATA.marketing.map((ev,i)=>{
     const etype=lv.evtTypeLabels[ev.type]||ev.type;
-    const imgHtml=`<img class="ecard-img" src="${ev.img}" alt="${etype}"
-      onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-      <div class="ecard-img-ph" style="display:none">📷</div>`;
+    let mediaHtml='';
+    if(ev.imgs && ev.imgs.length>0){
+      mediaHtml=`<div class="ecard-gallery">${ev.imgs.map((src,j)=>
+        `<img src="${src}" alt="${etype} ${j+1}"
+          onerror="this.style.display='none'"
+          onclick="openLightbox('${src}')">`).join('')}</div>
+        <div style="font-size:9px;color:var(--sub);text-align:right;padding:3px 10px 0">← ${ev.imgs.length} ${LANG==='zh'?'张照片':LANG==='en'?'photos':'ảnh'} →</div>`;
+    } else {
+      mediaHtml=`<div class="ecard-img-ph"><span>📷</span><span style="font-size:11px">${lv.imgHint}</span></div>`;
+    }
     return `<div class="ecard">
-      ${imgHtml}
+      ${mediaHtml}
       <div class="ecard-body">
         <div class="ecard-date">${ev.date}</div>
         <div class="ecard-name">${etype}</div>
@@ -715,6 +740,12 @@ function setLang(lang){
 // ═══════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════
+function openLightbox(src){
+  const lb=document.getElementById('lightbox');
+  lb.querySelector('img').src=src;
+  lb.classList.add('show');
+}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('show');}
 Chart.defaults.color='#777';
 Chart.defaults.borderColor='#1e1e1e';
 Chart.defaults.font.family="'Segoe UI',Arial,'PingFang SC','Microsoft YaHei',sans-serif";
