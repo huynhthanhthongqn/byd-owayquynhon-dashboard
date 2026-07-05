@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BYD Oway Quy Nhơn — Báo Cáo Tháng 6/2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#0d1117;--card:#161b22;--card2:#1c2128;--border:#30363d;
+  --text:#e6edf3;--muted:#8b949e;--accent:#e60012;--accent2:#ff4d4d;
+  --green:#3fb950;--red:#f85149;--yellow:#d29922;--blue:#58a6ff;--purple:#bc8cff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;font-size:14px}
+
+/* Header */
+.hdr{background:linear-gradient(135deg,#0d1117 0%,#1a0305 100%);border-bottom:2px solid var(--accent);padding:24px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.hdr-left{display:flex;align-items:center;gap:16px}
+.hdr-logo{width:52px;height:52px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:#fff;letter-spacing:1px;line-height:1.2;text-align:center}
+.hdr-title h1{font-size:22px;font-weight:700;color:#fff;letter-spacing:1px}
+.hdr-title p{font-size:12px;color:var(--muted);margin-top:2px}
+.hdr-right{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.lang-btns{display:flex;gap:6px}
+.lang-btn{padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:12px;transition:all .2s}
+.lang-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.hdr-date{font-size:12px;color:var(--muted);background:var(--card);padding:6px 12px;border-radius:6px;border:1px solid var(--border)}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:100;background:rgba(13,17,23,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);display:flex;gap:0;overflow-x:auto}
+.nav-btn{padding:12px 20px;background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:13px;font-weight:500;white-space:nowrap;border-bottom:2px solid transparent;transition:all .2s}
+.nav-btn:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.nav-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* Sections */
+.section{padding:32px;max-width:1400px;margin:0 auto}
+.section-header{margin-bottom:24px}
+.section-header h2{font-size:20px;font-weight:700;color:#fff;display:flex;align-items:center;gap:10px}
+.section-header h2::before{content:'';display:inline-block;width:4px;height:22px;background:var(--accent);border-radius:2px}
+.section-header p{font-size:12px;color:var(--muted);margin-top:6px;padding-left:14px}
+
+/* KPI Cards */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:24px}
+.kpi-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;position:relative;overflow:hidden;transition:border-color .2s}
+.kpi-card:hover{border-color:var(--accent)}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent-c,var(--accent));border-radius:12px 12px 0 0}
+.kpi-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+.kpi-value{font-size:28px;font-weight:700;color:#fff;line-height:1}
+.kpi-sub{font-size:11px;color:var(--muted);margin-top:6px}
+.kpi-delta{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;margin-top:6px}
+.kpi-delta.up{background:rgba(63,185,80,.15);color:var(--green)}
+.kpi-delta.down{background:rgba(248,81,73,.15);color:var(--red)}
+
+/* Charts grid */
+.chart-row{display:grid;gap:16px;margin-bottom:24px}
+.chart-row.cols2{grid-template-columns:1fr 1fr}
+.chart-row.cols3{grid-template-columns:1fr 1fr 1fr}
+.chart-row.cols32{grid-template-columns:2fr 1fr}
+.chart-row.cols23{grid-template-columns:1fr 2fr}
+@media(max-width:900px){.chart-row.cols2,.chart-row.cols3,.chart-row.cols32,.chart-row.cols23{grid-template-columns:1fr}}
+.chart-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px}
+.chart-card h3{font-size:13px;font-weight:600;color:var(--text);margin-bottom:16px;text-transform:uppercase;letter-spacing:.5px}
+.chart-wrap{position:relative}
+
+/* Funnel */
+.funnel{display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:24px}
+.funnel-item{text-align:center;flex:1;min-width:100px}
+.funnel-box{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:16px 12px;transition:border-color .2s}
+.funnel-box:hover{border-color:var(--accent)}
+.funnel-icon{font-size:24px;margin-bottom:8px}
+.funnel-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.funnel-num{font-size:32px;font-weight:700;color:#fff}
+.funnel-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.funnel-arrow{display:flex;flex-direction:column;align-items:center;padding:0 8px;color:var(--muted)}
+.funnel-rate{font-size:13px;font-weight:700;color:var(--yellow);background:rgba(210,153,34,.12);padding:3px 10px;border-radius:20px;margin-bottom:4px}
+.funnel-rate-label{font-size:10px;color:var(--muted)}
+
+/* Table */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--card2);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid rgba(48,54,61,.5);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.03)}
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:600}
+.badge-pay-direct{background:rgba(63,185,80,.15);color:var(--green)}
+.badge-pay-loan{background:rgba(88,166,255,.15);color:var(--blue)}
+.num-pos{color:var(--green);font-weight:600}
+.num-neg{color:var(--red);font-weight:600}
+.num-neutral{color:var(--text)}
+.sp-tag{font-weight:600;color:var(--text)}
+.model-tag{font-size:12px;color:var(--blue)}
+.rank-1{color:var(--yellow)}
+.rank-2{color:var(--muted)}
+.rank-3{color:#cd7f32}
+
+/* Revenue waterfall */
+.wf-bar{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.wf-label{font-size:12px;color:var(--muted);width:160px;text-align:right;flex-shrink:0}
+.wf-track{flex:1;height:28px;background:rgba(255,255,255,.04);border-radius:4px;overflow:hidden;position:relative}
+.wf-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:12px;font-weight:600;color:#fff;transition:width .8s ease}
+.wf-val{font-size:12px;font-weight:600;width:80px;text-align:right;flex-shrink:0}
+
+/* Deal table status pill */
+.status-pill{padding:2px 8px;border-radius:12px;font-size:11px;font-weight:600}
+.status-giao{background:rgba(63,185,80,.15);color:var(--green)}
+.status-hd{background:rgba(88,166,255,.15);color:var(--blue)}
+
+/* Province bars */
+.prov-list{display:flex;flex-direction:column;gap:8px}
+.prov-row{display:flex;align-items:center;gap:8px}
+.prov-name{font-size:12px;color:var(--muted);width:100px;flex-shrink:0;text-align:right}
+.prov-bar-wrap{flex:1;height:20px;background:rgba(255,255,255,.04);border-radius:4px;overflow:hidden}
+.prov-bar-fill{height:100%;background:var(--accent);border-radius:4px;transition:width .8s}
+.prov-count{font-size:12px;font-weight:600;color:var(--text);width:30px}
+
+/* SP profit cards */
+.sp-profit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.sp-profit-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;position:relative;overflow:hidden}
+.sp-profit-card .sp-name{font-size:13px;font-weight:700;color:#fff;margin-bottom:12px}
+.sp-profit-card .sp-inv-count{font-size:11px;color:var(--muted);margin-bottom:12px}
+.sp-profit-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sp-profit-row-label{font-size:11px;color:var(--muted)}
+.sp-profit-row-val{font-size:14px;font-weight:700}
+
+/* Divider */
+.divider{height:1px;background:var(--border);margin:32px 0}
+
+/* Note */
+.note-box{background:rgba(88,166,255,.08);border:1px solid rgba(88,166,255,.25);border-radius:8px;padding:10px 14px;font-size:11px;color:var(--blue);margin-top:12px;display:flex;align-items:center;gap:8px}
+
+/* Contributions */
+.contrib-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.contrib-sp{font-size:12px;font-weight:600;width:100px;flex-shrink:0}
+.contrib-bars{flex:1}
+.contrib-bar{height:16px;border-radius:3px;margin-bottom:3px;position:relative;display:flex;align-items:center;padding-left:6px;font-size:10px;font-weight:600;color:#fff;transition:width .8s}
+.contrib-pct{font-size:12px;font-weight:600;width:52px;text-align:right;flex-shrink:0}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="hdr">
+  <div class="hdr-left">
+    <div class="hdr-logo">BYD<br>OQN</div>
+    <div class="hdr-title">
+      <h1 id="hdr-title">BÁO CÁO THÁNG 6/2026</h1>
+      <p id="hdr-sub">BYD OWAY QUY NHƠN — Nguồn: SỐ LIỆU THÁNG 6.2026.xlsx</p>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <div class="lang-btns">
+      <button class="lang-btn active" onclick="setLang('vi')">🇻🇳 VI</button>
+      <button class="lang-btn" onclick="setLang('en')">🇺🇸 EN</button>
+      <button class="lang-btn" onclick="setLang('zh')">🇨🇳 ZH</button>
+    </div>
+    <div class="hdr-date" id="hdr-date">Tháng 6/2026</div>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav class="nav" id="main-nav">
+  <button class="nav-btn active" onclick="scrollTo('s1')" id="nav-s1">📊 Số Liệu Quý</button>
+  <button class="nav-btn" onclick="scrollTo('s2')" id="nav-s2">📈 Tổng Quan T6</button>
+  <button class="nav-btn" onclick="scrollTo('s3')" id="nav-s3">👥 Phân Tích NVKD</button>
+  <button class="nav-btn" onclick="scrollTo('s4')" id="nav-s4">💰 Doanh Thu</button>
+  <button class="nav-btn" onclick="scrollTo('s5')" id="nav-s5">🏆 Lợi Nhuận NVKD</button>
+</nav>
+
+<!-- ── Section 1: Quarterly ── -->
+<div id="s1" style="scroll-margin-top:46px">
+<div class="section">
+  <div class="section-header">
+    <h2 id="s1-title">Số Liệu Theo Quý — 2026</h2>
+    <p id="s1-sub">So sánh Q1 (T1–T3) và Q2 (T4–T6) năm 2026 | Nguồn: Sheet SỐ LIỆU QUÝ</p>
+  </div>
+
+  <!-- Q1 vs Q2 KPI cards -->
+  <div class="kpi-grid" id="quy-kpis"></div>
+
+  <!-- Quarterly chart -->
+  <div class="chart-row cols2">
+    <div class="chart-card">
+      <h3 id="q-chart-title">Lead & Test Drive theo quý</h3>
+      <div class="chart-wrap"><canvas id="chartQuyLeadTD" height="220"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h3 id="q-chart2-title">Đặt Cọc & Hóa Đơn theo quý</h3>
+      <div class="chart-wrap"><canvas id="chartQuyDepInv" height="220"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Conversion funnel Q2 -->
+  <div class="chart-card" style="margin-bottom:0">
+    <h3 id="q-cr-title">Tỉ lệ chuyển đổi Q2/2026</h3>
+    <div id="quy-funnel" style="display:flex;gap:32px;flex-wrap:wrap;align-items:center;padding:12px 0"></div>
+  </div>
+</div>
+</div>
+
+<!-- ── Section 2: June Overview ── -->
+<div id="s2" style="scroll-margin-top:46px">
+<div class="divider" style="margin:0"></div>
+<div class="section">
+  <div class="section-header">
+    <h2 id="s2-title">Tổng Quan Tháng 6/2026</h2>
+    <p id="s2-sub">Dữ liệu từ các sheet LEAD, TESTDRIVE, XUẤT HOÁ ĐƠN</p>
+  </div>
+
+  <!-- KPI row -->
+  <div class="kpi-grid" id="june-kpis"></div>
+
+  <!-- Funnel -->
+  <div class="funnel" id="june-funnel"></div>
+
+  <!-- Charts row: model, status, source -->
+  <div class="chart-row cols3">
+    <div class="chart-card">
+      <h3 id="c-model-title">Phân tích theo dòng xe (Lead)</h3>
+      <div class="chart-wrap"><canvas id="chartModel" height="220"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h3 id="c-status-title">Trạng thái khách hàng</h3>
+      <div class="chart-wrap"><canvas id="chartStatus" height="220"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h3 id="c-source-title">Nguồn khách hàng</h3>
+      <div class="chart-wrap"><canvas id="chartSource" height="220"></canvas></div>
+    </div>
+  </div>
+
+  <!-- TD June by model -->
+  <div class="chart-row cols2">
+    <div class="chart-card">
+      <h3 id="c-td-model-title">Lái Thử T6 theo dòng xe (90 lượt)</h3>
+      <div class="chart-wrap"><canvas id="chartTDModel" height="200"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h3 id="c-inv-model-title">Hóa Đơn T6 theo dòng xe & tỉnh thành</h3>
+      <div id="inv-breakdown" style="display:flex;gap:24px;flex-wrap:wrap"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ── Section 3: SP Analysis ── -->
+<div id="s3" style="scroll-margin-top:46px">
+<div class="divider" style="margin:0"></div>
+<div class="section">
+  <div class="section-header">
+    <h2 id="s3-title">Phân Tích NVKD Tháng 6</h2>
+    <p id="s3-sub">Lead từ sheet LEAD | TD từ sheet TESTDRIVE (Q2) | HĐ từ sheet XUẤT HOÁ ĐƠN</p>
+  </div>
+
+  <!-- SP comparison table -->
+  <div class="chart-card" style="margin-bottom:16px">
+    <h3 id="sp-table-title">Bảng So Sánh Tư Vấn Bán Hàng</h3>
+    <div class="tbl-wrap" id="sp-table-wrap"></div>
+    <div class="note-box" id="sp-note">ℹ️ TD (Q2) = tổng lái thử cả quý 2. TD (T6) = chỉ tháng 6. Cọc = đã cọc + đã hóa đơn.</div>
+  </div>
+
+  <!-- SP charts -->
+  <div class="chart-row cols2">
+    <div class="chart-card">
+      <h3 id="c-sp-lead-title">Lead & TD Q2 theo NVKD</h3>
+      <div class="chart-wrap"><canvas id="chartSPLeadTD" height="280"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h3 id="c-sp-cr-title">Tỉ lệ chuyển đổi Lead → HĐ (%)</h3>
+      <div class="chart-wrap"><canvas id="chartSPCR" height="280"></canvas></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ── Section 4: Revenue ── -->
+<div id="s4" style="scroll-margin-top:46px">
+<div class="divider" style="margin:0"></div>
+<div class="section">
+  <div class="section-header">
+    <h2 id="s4-title">Doanh Thu & Chi Phí Tháng 6</h2>
+    <p id="s4-sub">10 xe xuất hóa đơn | Nguồn: Sheet DOANH THU</p>
+  </div>
+
+  <!-- Finance KPIs -->
+  <div class="kpi-grid" id="finance-kpis"></div>
+
+  <!-- Revenue breakdown + payment -->
+  <div class="chart-row cols32">
+    <div class="chart-card">
+      <h3 id="c-wf-title">Cấu trúc lợi nhuận</h3>
+      <div id="wf-chart"></div>
+    </div>
+    <div class="chart-card">
+      <h3 id="c-pay-title">Phương thức thanh toán</h3>
+      <div class="chart-wrap"><canvas id="chartPayMethod" height="220"></canvas></div>
+      <div id="pay-detail" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <!-- Deal table -->
+  <div class="chart-card">
+    <h3 id="c-deal-title">Chi Tiết 10 Xe Xuất Hóa Đơn Tháng 6</h3>
+    <div class="tbl-wrap" id="deal-table"></div>
+  </div>
+</div>
+</div>
+
+<!-- ── Section 5: SP Profit ── -->
+<div id="s5" style="scroll-margin-top:46px">
+<div class="divider" style="margin:0"></div>
+<div class="section">
+  <div class="section-header">
+    <h2 id="s5-title">Lợi Nhuận Đóng Góp Từng NVKD</h2>
+    <p id="s5-sub">Lợi nhuận tính sau chi phí bán hàng (CP KD) và sau khi cộng hỗ trợ TA từ BYD</p>
+  </div>
+
+  <!-- SP profit cards -->
+  <div class="sp-profit-grid" id="sp-profit-cards"></div>
+
+  <!-- Charts -->
+  <div class="chart-row cols2">
+    <div class="chart-card">
+      <h3 id="c-sp-ln-title">Lợi Nhuận Sau CP KD vs LN + TA (M VND)</h3>
+      <div class="chart-wrap"><canvas id="chartSPProfit" height="240"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h3 id="c-sp-contrib-title">Đóng góp LN+TA (%)</h3>
+      <div id="contrib-bars" style="padding-top:8px"></div>
+    </div>
+  </div>
+
+  <!-- SP financial table -->
+  <div class="chart-card" style="margin-top:16px">
+    <h3 id="c-sp-fin-title">Chi Tiết Tài Chính Theo NVKD</h3>
+    <div class="tbl-wrap" id="sp-fin-table"></div>
+  </div>
+</div>
+</div>
+
+<div style="height:60px"></div>
+
+<script>
+// ── i18n ──────────────────────────────────────────────────────
+let LANG = 'vi';
+const T = {
+vi:{
+  hdrTitle:'BÁO CÁO THÁNG 6/2026', hdrSub:'BYD OWAY QUY NHƠN — Nguồn: SỐ LIỆU THÁNG 6.2026.xlsx', hdrDate:'Tháng 6/2026',
+  navS1:'📊 Số Liệu Quý', navS2:'📈 Tổng Quan T6', navS3:'👥 Phân Tích NVKD', navS4:'💰 Doanh Thu', navS5:'🏆 Lợi Nhuận NVKD',
+  s1Title:'Số Liệu Theo Quý — 2026', s1Sub:'So sánh Q1 (T1–T3) và Q2 (T4–T6) năm 2026 | Nguồn: Sheet SỐ LIỆU QUÝ',
+  s2Title:'Tổng Quan Tháng 6/2026', s2Sub:'Dữ liệu từ các sheet LEAD, TESTDRIVE, XUẤT HOÁ ĐƠN',
+  s3Title:'Phân Tích NVKD Tháng 6', s3Sub:'Lead từ sheet LEAD | TD từ sheet TESTDRIVE (Q2) | HĐ từ sheet XUẤT HOÁ ĐƠN',
+  s4Title:'Doanh Thu & Chi Phí Tháng 6', s4Sub:'10 xe xuất hóa đơn | Nguồn: Sheet DOANH THU',
+  s5Title:'Lợi Nhuận Đóng Góp Từng NVKD', s5Sub:'Lợi nhuận tính sau chi phí bán hàng (CP KD) và sau khi cộng hỗ trợ TA từ BYD',
+  // KPI labels
+  kLead:'Tổng Lead', kTD:'Lái Thử (T6)', kInv:'Hóa Đơn', kDep:'Đang Cọc',
+  kQ1:'Q1/2026', kQ2:'Q2/2026', kChange:'Thay đổi so Q1',
+  kGia:'Tổng Giá Xe', kRecv:'Đã Thu (Cộng Dồn)', kLaiGop:'Lãi Gộp', kLNKD:'LN Sau CP KD', kLNTA:'LN Sau CP KD + TA',
+  // Chart titles
+  qLTD:'Lead & Test Drive theo quý', qDI:'Đặt Cọc & Hóa Đơn theo quý',
+  qCR:'Tỉ lệ chuyển đổi Q2/2026',
+  cModel:'Phân tích theo dòng xe (Lead)', cStatus:'Trạng thái khách hàng', cSource:'Nguồn khách hàng',
+  cTDModel:'Lái Thử T6 theo dòng xe (90 lượt)', cInvModel:'Hóa Đơn T6 theo dòng xe & tỉnh thành',
+  spTable:'Bảng So Sánh Tư Vấn Bán Hàng',
+  spNote:'ℹ️ TD (Q2) = tổng lái thử cả quý 2. TD (T6) = chỉ tháng 6. Cọc = đã cọc + đã hóa đơn.',
+  cSPLT:'Lead & TD Q2 theo NVKD', cSPCR:'Tỉ lệ chuyển đổi Lead → HĐ (%)',
+  cWF:'Cấu trúc lợi nhuận', cPay:'Phương thức thanh toán',
+  cDeal:'Chi Tiết 10 Xe Xuất Hóa Đơn Tháng 6',
+  cSPLN:'Lợi Nhuận Sau CP KD vs LN + TA (M VND)', cSPContrib:'Đóng góp LN+TA (%)',
+  cSPFin:'Chi Tiết Tài Chính Theo NVKD',
+  // Table headers
+  thSP:'Tư Vấn', thLead:'Lead', thTDQ2:'TD Q2', thTDJun:'TD T6', thDep:'Cọc', thInv:'HĐ',
+  thCRTD:'CR Lead→TD', thCRInv:'CR Lead→HĐ',
+  thModel:'Dòng Xe', thPay:'Thanh Toán', thGia:'Giá (M)', thRecv:'Đã Nhận (M)', thLG:'Lãi Gộp (M)', thCP:'CP BH (M)', thLNKD:'LN KD (M)', thLNTA:'LN+TA (M)',
+  thLaiGopF:'Lãi Gộp (M)', thChiPhiF:'CP BH (M)',
+  // Funnel labels
+  fLead:'Lead Pipeline', fTD:'Lái Thử (T6)', fInv:'Hóa Đơn (T6)', fDep:'Đang Cọc',
+  fCR1:'Chuyển đổi\nLead → TD', fCR2:'Chuyển đổi\nTD → HĐ',
+  // Finance
+  wfGia:'Tổng Giá Xe', wfGV:'(-) Giá Vốn', wfLG:'= Lãi Gộp', wfCP:'(-) Chi Phí BH', wfLNKD:'= LN Sau CP KD', wfTA:'(+) Hỗ Trợ TA', wfLNTA:'= LN + TA',
+  payDirect:'Trả Thẳng', payLoan:'Vay Ngân Hàng',
+  // Profit section
+  invCount:' xe HĐ',
+  // Status labels
+  tuvAn:'Đang tư vấn', daCoc:'Đã cọc', hoanThanh:'Hoàn thành',
+  // Source labels
+  srcOnlineSales:'Online Sales (FB/TT/Web)', srcOnlineMKT:'Online MKT SR', srcEvent:'Sự kiện', srcOnline:'Online', srcShowroom:'Showroom', srcNetwork:'Networking',
+  // Model labels
+  mSL6:'SEALION 6', mM6:'M6', mSeal5:'SEAL 5', mDolphin:'DOLPHIN', mDolphin26:'DOLPHIN 2026', mAtto2:'ATTO 2', mM9:'M9', mAtto3:'ATTO 3', mSL8:'SEALION 8', mHan:'HAN EV',
+  // Province
+  pBD:'Bình Định', pGL:'Gia Lai', pDL:'Đắk Lắk', pHCM:'Hồ Chí Minh', pOther:'Khác',
+  // Misc
+  total:'Tổng', percent:'Tỉ lệ', units:' xe', mUnit:'M VND',
+},
+en:{
+  hdrTitle:'JUNE 2026 REPORT', hdrSub:'BYD OWAY QUY NHON — Source: JUNE 2026 DATA FILE', hdrDate:'June 2026',
+  navS1:'📊 Quarterly', navS2:'📈 June Overview', navS3:'👥 Sales Team', navS4:'💰 Revenue', navS5:'🏆 Profit',
+  s1Title:'Quarterly Data — 2026', s1Sub:'Comparing Q1 (Jan–Mar) vs Q2 (Apr–Jun) 2026 | Source: Quarterly Sheet',
+  s2Title:'June 2026 Overview', s2Sub:'Data from LEAD, TESTDRIVE, INVOICE sheets',
+  s3Title:'Sales Team Analysis — June', s3Sub:'Leads from LEAD sheet | TD from TESTDRIVE (Q2) | Invoices from INVOICE sheet',
+  s4Title:'Revenue & Costs — June', s4Sub:'10 invoiced vehicles | Source: REVENUE sheet',
+  s5Title:'Sales Team Profit Contribution', s5Sub:'Net profit after sales costs (ops) and after BYD TA support',
+  kLead:'Total Leads', kTD:'Test Drives (Jun)', kInv:'Invoices', kDep:'Active Deposits',
+  kQ1:'Q1/2026', kQ2:'Q2/2026', kChange:'Change vs Q1',
+  kGia:'Total List Price', kRecv:'Total Received (Cumul.)', kLaiGop:'Gross Margin', kLNKD:'Net Profit (ops)', kLNTA:'Net Profit + TA',
+  qLTD:'Lead & Test Drive by Quarter', qDI:'Deposit & Invoice by Quarter',
+  qCR:'Conversion Rates Q2/2026',
+  cModel:'Lead by Model', cStatus:'Customer Status', cSource:'Lead Source',
+  cTDModel:'June Test Drives by Model (90 sessions)', cInvModel:'June Invoices by Model & Province',
+  spTable:'Sales Team Comparison Table',
+  spNote:'ℹ️ TD (Q2) = Q2 cumulative test drives. TD (Jun) = June only. Deposits = active + invoiced.',
+  cSPLT:'Lead & TD Q2 by Sales Advisor', cSPCR:'Lead → Invoice Conversion Rate (%)',
+  cWF:'Profit Waterfall', cPay:'Payment Method',
+  cDeal:'June 2026 — 10 Invoice Details',
+  cSPLN:'Net Profit (ops) vs Net + TA (M VND)', cSPContrib:'LN+TA Contribution (%)',
+  cSPFin:'Financial Detail by Sales Advisor',
+  thSP:'Advisor', thLead:'Lead', thTDQ2:'TD Q2', thTDJun:'TD Jun', thDep:'Deposit', thInv:'Invoice',
+  thCRTD:'CR Lead→TD', thCRInv:'CR Lead→Inv',
+  thModel:'Model', thPay:'Payment', thGia:'Price (M)', thRecv:'Received (M)', thLG:'Gross (M)', thCP:'Sales Cost (M)', thLNKD:'Net Profit (M)', thLNTA:'Net+TA (M)',
+  thLaiGopF:'Gross Profit (M)', thChiPhiF:'Sales Cost (M)',
+  fLead:'Lead Pipeline', fTD:'Test Drives (Jun)', fInv:'Invoices (Jun)', fDep:'Active Deposits',
+  fCR1:'Conversion\nLead → TD', fCR2:'Conversion\nTD → Inv',
+  wfGia:'Total List Price', wfGV:'(-) Cost of Goods', wfLG:'= Gross Profit', wfCP:'(-) Sales Costs', wfLNKD:'= Net Profit (ops)', wfTA:'(+) TA Support', wfLNTA:'= Net + TA',
+  payDirect:'Direct Payment', payLoan:'Bank Loan',
+  invCount:' invoices',
+  tuvAn:'In Discussion', daCoc:'Deposited', hoanThanh:'Completed',
+  srcOnlineSales:'Online Sales (FB/TT/Web)', srcOnlineMKT:'Online MKT SR', srcEvent:'Event', srcOnline:'Online', srcShowroom:'Showroom Walk-in', srcNetwork:'Networking',
+  mSL6:'SEALION 6', mM6:'M6', mSeal5:'SEAL 5', mDolphin:'DOLPHIN', mDolphin26:'DOLPHIN 2026', mAtto2:'ATTO 2', mM9:'M9', mAtto3:'ATTO 3', mSL8:'SEALION 8', mHan:'HAN EV',
+  pBD:'Binh Dinh', pGL:'Gia Lai', pDL:'Dak Lak', pHCM:'Ho Chi Minh', pOther:'Other',
+  total:'Total', percent:'Rate', units:' cars', mUnit:'M VND',
+},
+zh:{
+  hdrTitle:'2026年6月报告', hdrSub:'BYD OWAY归仁门店 — 数据来源：6月数据文件', hdrDate:'2026年6月',
+  navS1:'📊 季度数据', navS2:'📈 月度总览', navS3:'👥 销售顾问', navS4:'💰 营业收入', navS5:'🏆 利润贡献',
+  s1Title:'季度数据对比 — 2026年', s1Sub:'Q1（1–3月）vs Q2（4–6月）| 数据来源：季度数据表',
+  s2Title:'2026年6月总览', s2Sub:'数据来源：LEAD、试驾、开票表',
+  s3Title:'销售顾问分析 — 6月', s3Sub:'线索来自LEAD表 | 试驾来自TESTDRIVE表(Q2) | 开票来自开票表',
+  s4Title:'营收与成本 — 6月', s4Sub:'10辆开票车辆 | 数据来源：营业收入表',
+  s5Title:'销售顾问利润贡献', s5Sub:'销售费用后净利润及BYD TA支持后净利润',
+  kLead:'线索总数', kTD:'试驾（6月）', kInv:'开票', kDep:'待交付订金',
+  kQ1:'Q1/2026', kQ2:'Q2/2026', kChange:'较Q1变化',
+  kGia:'车辆报价总额', kRecv:'已收款（累计）', kLaiGop:'毛利润', kLNKD:'营业净利润', kLNTA:'净利润+TA',
+  qLTD:'各季线索与试驾', qDI:'各季订金与开票',
+  qCR:'Q2/2026 转化率',
+  cModel:'线索车型分布', cStatus:'客户状态', cSource:'线索来源',
+  cTDModel:'6月试驾车型分布（90次）', cInvModel:'6月开票车型与省份',
+  spTable:'销售顾问对比表',
+  spNote:'ℹ️ 试驾(Q2)=Q2季度累计试驾。试驾(6月)=仅6月。订金=在途+已开票。',
+  cSPLT:'各销售顾问线索与Q2试驾', cSPCR:'线索→开票转化率(%)',
+  cWF:'利润瀑布图', cPay:'付款方式',
+  cDeal:'6月10辆开票详情',
+  cSPLN:'营业净利润 vs 净利润+TA（百万越盾）', cSPContrib:'净利润+TA贡献占比(%)',
+  cSPFin:'各销售顾问财务明细',
+  thSP:'销售顾问', thLead:'线索', thTDQ2:'试驾Q2', thTDJun:'试驾6月', thDep:'订金', thInv:'开票',
+  thCRTD:'线索→试驾', thCRInv:'线索→开票',
+  thModel:'车型', thPay:'付款', thGia:'报价(M)', thRecv:'已收(M)', thLG:'毛利(M)', thCP:'销售费(M)', thLNKD:'净利润(M)', thLNTA:'净利+TA(M)',
+  thLaiGopF:'毛利润(M)', thChiPhiF:'销售费(M)',
+  fLead:'线索总量', fTD:'试驾（6月）', fInv:'开票（6月）', fDep:'在途订金',
+  fCR1:'转化率\n线索→试驾', fCR2:'转化率\n试驾→开票',
+  wfGia:'车辆报价总额', wfGV:'(-)车辆成本', wfLG:'= 毛利润', wfCP:'(-)销售费用', wfLNKD:'= 营业净利润', wfTA:'(+)TA支持', wfLNTA:'= 净利润+TA',
+  payDirect:'全款支付', payLoan:'银行贷款',
+  invCount:' 辆',
+  tuvAn:'洽谈中', daCoc:'已付订金', hoanThanh:'已完成',
+  srcOnlineSales:'线上销售(FB/TT/网)', srcOnlineMKT:'线上MKT', srcEvent:'活动', srcOnline:'线上', srcShowroom:'到店客户', srcNetwork:'人脉',
+  mSL6:'SEALION 6', mM6:'M6', mSeal5:'SEAL 5', mDolphin:'DOLPHIN', mDolphin26:'DOLPHIN 2026', mAtto2:'ATTO 2', mM9:'M9', mAtto3:'ATTO 3', mSL8:'SEALION 8', mHan:'HAN EV',
+  pBD:'平定省', pGL:'嘉莱省', pDL:'多乐省', pHCM:'胡志明市', pOther:'其他',
+  total:'合计', percent:'比率', units:' 辆', mUnit:'百万越盾',
+}
+};
+function L(){ return T[LANG]; }
+
+// ── Data ──────────────────────────────────────────────────────
+const DATA = {
+  quarterly:[
+    {q:'Q1/2026', lead:1024, td:356, dep:22, inv:16},
+    {q:'Q2/2026', lead:619,  td:300, dep:27, inv:25}
+  ],
+  june:{
+    lead:627, tdJune:90, tdQ2:300, inv:10, activeDep:7,
+    byModel:{'SEALION 6':225,'M6':98,'SEAL 5':74,'DOLPHIN':72,'DOLPHIN 2026':55,'ATTO 2':55,'M9':35,'ATTO 3':9,'SEALION 8':4},
+    byStatus:{'Đang tư vấn':607,'Đã cọc':7,'Hoàn thành':13},
+    bySource:{'Online Sales (FB/TT/Web)':334,'Online MKT SR':121,'Event':74,'Online':52,'Showroom':30,'Networking':16},
+    tdByModel:{'SEALION 6':49,'DOLPHIN 2026':20,'M6':9,'ATTO 2':8,'SEAL 5':2,'M9':2},
+    invByModel:{'SEALION 6':3,'DOLPHIN 2026':5,'HAN EV CCS2':1,'ATTO 2':1},
+    invByProv:{'Gia Lai':7,'Đắk Lắk':2,'Hồ Chí Minh':1}
+  },
+  sp:[
+    {name:'LÊ THỊ ANH VI',       short:'ANH VI',   lead:190, tdQ2:69,  tdJun:20, dep:4, inv:3,  color:'#ff6e6e'},
+    {name:'NGUYỄN QUỐC ĐẠT',    short:'Q.ĐẠT',    lead:147, tdQ2:67,  tdJun:10, dep:2, inv:1,  color:'#58a6ff'},
+    {name:'PHẠM PHƯƠNG LIÊN',    short:'P.LIÊN',   lead:87,  tdQ2:31,  tdJun:0,  dep:1, inv:0,  color:'#d29922'},
+    {name:'TRẦN PHAN HÙNG VŨ',   short:'HÙNG VŨ', lead:69,  tdQ2:53,  tdJun:20, dep:3, inv:1,  color:'#3fb950'},
+    {name:'NGUYỄN CÔNG DANH',    short:'DANH',     lead:62,  tdQ2:40,  tdJun:20, dep:7, inv:5,  color:'#e60012'},
+    {name:'NGUYỄN THỊ DIỆU LINH',short:'D.LINH',   lead:31,  tdQ2:20,  tdJun:20, dep:0, inv:0,  color:'#bc8cff'},
+    {name:'PHẠM NGỌC VŨ',        short:'N.VŨ',     lead:26,  tdQ2:8,   tdJun:0,  dep:0, inv:0,  color:'#79c0ff'},
+    {name:'BÙI NGỌC THẢO',       short:'THẢO',     lead:12,  tdQ2:12,  tdJun:0,  dep:0, inv:0,  color:'#56d364'},
+    {name:'LÊ THANH NAM',         short:'T.NAM',    lead:3,   tdQ2:0,   tdJun:0,  dep:0, inv:0,  color:'#8b949e'}
+  ],
+  finance:{
+    totalGia:7406, totalRecv:5350, traThang:4447, vayNH:903,
+    giaVon:6952, laiGop:454, chiPhiBH:266, lnKD:106.7, taSupport:181,  lnTA:287.6,
+    payMethod:{traThang:4, vay:6}
+  },
+  spProfit:[
+    {sp:'NGUYỄN CÔNG DANH',  short:'DANH',     inv:5, laiGop:311.9, chiPhi:167.7, lnKD:88.7,  lnTA:167.1, color:'#e60012'},
+    {sp:'LÊ THỊ ANH VI',     short:'ANH VI',   inv:3, laiGop:142.1, chiPhi:81.9,  lnKD:40.7,  lnTA:82.9,  color:'#ff6e6e'},
+    {sp:'TRẦN PHAN HÙNG VŨ', short:'HÙNG VŨ', inv:1, laiGop:0,     chiPhi:7.5,   lnKD:-11.0, lnTA:19.2,  color:'#3fb950'},
+    {sp:'NGUYỄN QUỐC ĐẠT',   short:'Q.ĐẠT',   inv:1, laiGop:0,     chiPhi:9.2,   lnKD:-11.7, lnTA:18.5,  color:'#58a6ff'}
+  ],
+  deals:[
+    {sp:'NGUYỄN CÔNG DANH',  short:'DANH',     model:'BYD SEALION 6',    pay:'Trả thẳng', gia:936,  recv:936,  lnKD:18.4,  lnTA:24.4,  status:'Giao xe'},
+    {sp:'LÊ THỊ ANH VI',     short:'ANH VI',   model:'BYD DOLPHIN 2026', pay:'Vay',       gia:506,  recv:84,   lnKD:-12.3, lnTA:17.9,  status:'Hóa đơn'},
+    {sp:'NGUYỄN CÔNG DANH',  short:'DANH',     model:'BYD HAN EV CCS2',  pay:'Vay',       gia:1469, recv:389,  lnKD:59.0,  lnTA:65.0,  status:'Hóa đơn'},
+    {sp:'NGUYỄN QUỐC ĐẠT',   short:'Q.ĐẠT',   model:'BYD DOLPHIN 2026', pay:'Trả thẳng', gia:506,  recv:506,  lnKD:-11.7, lnTA:18.5,  status:'Giao xe'},
+    {sp:'LÊ THỊ ANH VI',     short:'ANH VI',   model:'BYD SEALION 6',    pay:'Vay',       gia:916,  recv:961,  lnKD:30.4,  lnTA:36.4,  status:'Giao xe'},
+    {sp:'NGUYỄN CÔNG DANH',  short:'DANH',     model:'BYD DOLPHIN 2026', pay:'Vay',       gia:506,  recv:515,  lnKD:-13.8, lnTA:16.4,  status:'Giao xe'},
+    {sp:'LÊ THỊ ANH VI',     short:'ANH VI',   model:'BYD ATTO 2',       pay:'Trả thẳng', gia:639,  recv:646,  lnKD:22.6,  lnTA:28.6,  status:'Giao xe'},
+    {sp:'TRẦN PHAN HÙNG VŨ', short:'HÙNG VŨ', model:'BYD DOLPHIN 2026', pay:'Vay',       gia:506,  recv:132,  lnKD:-11.0, lnTA:19.2,  status:'Hóa đơn'},
+    {sp:'NGUYỄN CÔNG DANH',  short:'DANH',     model:'BYD DOLPHIN 2026', pay:'Vay',       gia:506,  recv:220,  lnKD:-12.1, lnTA:18.1,  status:'Hóa đơn'},
+    {sp:'NGUYỄN CÔNG DANH',  short:'DANH',     model:'BYD SEALION 6',    pay:'Trả thẳng', gia:916,  recv:961,  lnKD:37.3,  lnTA:43.3,  status:'Giao xe'}
+  ]
+};
+
+// Chart registry for cleanup
+const CHARTS = {};
+function destroyChart(id){ if(CHARTS[id]){ CHARTS[id].destroy(); delete CHARTS[id]; } }
+
+// ── Helpers ───────────────────────────────────────────────────
+function pct(a,b){ return b>0?((a/b)*100).toFixed(1):'0.0'; }
+function fmt(n){ return Number(n).toFixed(1); }
+function fmtM(n,d=1){ return Number(n).toFixed(d); }
+const MODEL_COLORS = {
+  'SEALION 6':'#e60012','M6':'#d29922','SEAL 5':'#79c0ff','DOLPHIN':'#56d364',
+  'DOLPHIN 2026':'#58a6ff','ATTO 2':'#3fb950','M9':'#bc8cff','ATTO 3':'#ff6e6e',
+  'SEALION 8':'#8b949e','HAN EV CCS2':'#ffd700'
+};
+
+// ── Render all ────────────────────────────────────────────────
+function renderAll(){
+  applyText();
+  renderQuyKPIs();
+  renderQuyCharts();
+  renderQuyFunnel();
+  renderJuneKPIs();
+  renderJuneFunnel();
+  renderModelCharts();
+  renderInvBreakdown();
+  renderSPTable();
+  renderSPCharts();
+  renderFinanceKPIs();
+  renderWaterfall();
+  renderPayChart();
+  renderDealTable();
+  renderSPProfitCards();
+  renderSPProfitCharts();
+  renderSPFinTable();
+}
+
+function applyText(){
+  const t = L();
+  document.getElementById('hdr-title').textContent = t.hdrTitle;
+  document.getElementById('hdr-sub').textContent = t.hdrSub;
+  document.getElementById('hdr-date').textContent = t.hdrDate;
+  document.getElementById('nav-s1').textContent = t.navS1;
+  document.getElementById('nav-s2').textContent = t.navS2;
+  document.getElementById('nav-s3').textContent = t.navS3;
+  document.getElementById('nav-s4').textContent = t.navS4;
+  document.getElementById('nav-s5').textContent = t.navS5;
+  document.getElementById('s1-title').textContent = t.s1Title;
+  document.getElementById('s1-sub').textContent = t.s1Sub;
+  document.getElementById('s2-title').textContent = t.s2Title;
+  document.getElementById('s2-sub').textContent = t.s2Sub;
+  document.getElementById('s3-title').textContent = t.s3Title;
+  document.getElementById('s3-sub').textContent = t.s3Sub;
+  document.getElementById('s4-title').textContent = t.s4Title;
+  document.getElementById('s4-sub').textContent = t.s4Sub;
+  document.getElementById('s5-title').textContent = t.s5Title;
+  document.getElementById('s5-sub').textContent = t.s5Sub;
+  document.getElementById('q-chart-title').textContent = t.qLTD;
+  document.getElementById('q-chart2-title').textContent = t.qDI;
+  document.getElementById('q-cr-title').textContent = t.qCR;
+  document.getElementById('c-model-title').textContent = t.cModel;
+  document.getElementById('c-status-title').textContent = t.cStatus;
+  document.getElementById('c-source-title').textContent = t.cSource;
+  document.getElementById('c-td-model-title').textContent = t.cTDModel;
+  document.getElementById('c-inv-model-title').textContent = t.cInvModel;
+  document.getElementById('sp-table-title').textContent = t.spTable;
+  document.getElementById('sp-note').innerHTML = t.spNote;
+  document.getElementById('c-sp-lead-title').textContent = t.cSPLT;
+  document.getElementById('c-sp-cr-title').textContent = t.cSPCR;
+  document.getElementById('c-wf-title').textContent = t.cWF;
+  document.getElementById('c-pay-title').textContent = t.cPay;
+  document.getElementById('c-deal-title').textContent = t.cDeal;
+  document.getElementById('c-sp-ln-title').textContent = t.cSPLN;
+  document.getElementById('c-sp-contrib-title').textContent = t.cSPContrib;
+  document.getElementById('c-sp-fin-title').textContent = t.cSPFin;
+}
+
+// ── Section 1: Quarterly ──────────────────────────────────────
+function renderQuyKPIs(){
+  const t = L();
+  const q1 = DATA.quarterly[0], q2 = DATA.quarterly[1];
+  const metrics = [
+    {lbl:t.kLead,q1:q1.lead,q2:q2.lead,c:'#58a6ff'},
+    {lbl:t.kTD.replace('(T6)','Q2'),q1:q1.td,q2:q2.td,c:'#d29922'},
+    {lbl:t.kDep,q1:q1.dep,q2:q2.dep,c:'#bc8cff'},
+    {lbl:t.kInv,q1:q1.inv,q2:q2.inv,c:'#3fb950'}
+  ];
+  document.getElementById('quy-kpis').innerHTML = metrics.map(m=>{
+    const chg = m.q2-m.q1;
+    const pctChg = ((chg/m.q1)*100).toFixed(0);
+    const up = chg>=0;
+    return `<div class="kpi-card" style="--accent-c:${m.c}">
+      <div class="kpi-label">${m.lbl}</div>
+      <div class="kpi-value">${m.q2}</div>
+      <div class="kpi-sub">${t.kQ1}: ${m.q1}</div>
+      <div class="kpi-delta ${up?'up':'down'}">${up?'▲':'▼'} ${Math.abs(chg)} (${up?'+':''}${pctChg}%)</div>
+    </div>`;
+  }).join('');
+}
+
+function renderQuyCharts(){
+  const q = DATA.quarterly;
+  const labels = q.map(d=>d.q);
+  const cfg = (datasets)=>({
+    type:'bar', data:{labels, datasets},
+    options:{responsive:true,plugins:{legend:{labels:{color:'#8b949e',font:{size:11}}}},
+      scales:{x:{ticks:{color:'#8b949e'},grid:{color:'rgba(48,54,61,.5)'}},
+              y:{ticks:{color:'#8b949e'},grid:{color:'rgba(48,54,61,.5)'}}}}
+  });
+  destroyChart('chartQuyLeadTD');
+  CHARTS.chartQuyLeadTD = new Chart(document.getElementById('chartQuyLeadTD'),cfg([
+    {label:'Lead', data:q.map(d=>d.lead), backgroundColor:'rgba(88,166,255,.7)', borderColor:'#58a6ff', borderWidth:1},
+    {label:'Test Drive', data:q.map(d=>d.td), backgroundColor:'rgba(210,153,34,.7)', borderColor:'#d29922', borderWidth:1}
+  ]));
+  destroyChart('chartQuyDepInv');
+  CHARTS.chartQuyDepInv = new Chart(document.getElementById('chartQuyDepInv'),cfg([
+    {label:L().thDep, data:q.map(d=>d.dep), backgroundColor:'rgba(188,140,255,.7)', borderColor:'#bc8cff', borderWidth:1},
+    {label:L().thInv, data:q.map(d=>d.inv), backgroundColor:'rgba(63,185,80,.7)', borderColor:'#3fb950', borderWidth:1}
+  ]));
+}
+
+function renderQuyFunnel(){
+  const t = L();
+  const q2 = DATA.quarterly[1];
+  const items = [
+    {icon:'📋', label:'Lead', val:q2.lead, sub:`${t.kQ2}`},
+    {rate:pct(q2.td,q2.lead)+'%', rateLabel:'Lead→TD'},
+    {icon:'🚗', label:'Test Drive', val:q2.td, sub:`Q2`},
+    {rate:pct(q2.dep,q2.td)+'%', rateLabel:'TD→Dep'},
+    {icon:'📝', label:t.kDep, val:q2.dep, sub:`Q2`},
+    {rate:pct(q2.inv,q2.dep)+'%', rateLabel:'Dep→HĐ'},
+    {icon:'✅', label:t.kInv, val:q2.inv, sub:`Q2`}
+  ];
+  document.getElementById('quy-funnel').innerHTML = items.map(item=>{
+    if(item.rate) return `<div style="text-align:center;padding:0 4px">
+      <div class="funnel-rate">${item.rate}</div>
+      <div class="funnel-rate-label">${item.rateLabel}</div>
+    </div>`;
+    return `<div style="text-align:center;min-width:110px">
+      <div style="font-size:22px;margin-bottom:4px">${item.icon}</div>
+      <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">${item.label}</div>
+      <div style="font-size:28px;font-weight:700;color:#fff">${item.val}</div>
+      <div style="font-size:10px;color:var(--muted)">${item.sub}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── Section 2: June Overview ──────────────────────────────────
+function renderJuneKPIs(){
+  const t = L();
+  const d = DATA.june;
+  const cards = [
+    {lbl:t.kLead, val:d.lead, sub:'LEAD pipeline', c:'#58a6ff'},
+    {lbl:t.kTD, val:d.tdJune, sub:`Q2: ${d.tdQ2}`, c:'#d29922'},
+    {lbl:t.kInv, val:d.inv, sub:'T6/2026', c:'#3fb950'},
+    {lbl:t.kDep, val:d.activeDep, sub:'Chưa hóa đơn', c:'#bc8cff'}
+  ];
+  document.getElementById('june-kpis').innerHTML = cards.map(c=>`
+    <div class="kpi-card" style="--accent-c:${c.c}">
+      <div class="kpi-label">${c.lbl}</div>
+      <div class="kpi-value">${c.val}</div>
+      <div class="kpi-sub">${c.sub}</div>
+    </div>`).join('');
+}
+
+function renderJuneFunnel(){
+  const t = L();
+  const d = DATA.june;
+  const cr1 = pct(d.tdJune, d.lead);
+  const cr2 = pct(d.inv, d.tdJune);
+  const crOverall = pct(d.inv, d.lead);
+  document.getElementById('june-funnel').innerHTML = `
+    <div class="funnel-item"><div class="funnel-box">
+      <div class="funnel-icon">📋</div>
+      <div class="funnel-label">${t.fLead}</div>
+      <div class="funnel-num">${d.lead}</div>
+      <div class="funnel-sub">LEAD sheet</div>
+    </div></div>
+    <div class="funnel-arrow">
+      <div class="funnel-rate">${cr1}%</div>
+      <div class="funnel-rate-label">Lead → TD</div>
+    </div>
+    <div class="funnel-item"><div class="funnel-box">
+      <div class="funnel-icon">🚗</div>
+      <div class="funnel-label">${t.fTD}</div>
+      <div class="funnel-num">${d.tdJune}</div>
+      <div class="funnel-sub">T6/2026</div>
+    </div></div>
+    <div class="funnel-arrow">
+      <div class="funnel-rate">${cr2}%</div>
+      <div class="funnel-rate-label">TD → HĐ</div>
+    </div>
+    <div class="funnel-item"><div class="funnel-box">
+      <div class="funnel-icon">✅</div>
+      <div class="funnel-label">${t.fInv}</div>
+      <div class="funnel-num">${d.inv}</div>
+      <div class="funnel-sub">T6/2026</div>
+    </div></div>
+    <div class="funnel-arrow">
+      <div class="funnel-rate">${crOverall}%</div>
+      <div class="funnel-rate-label">Overall</div>
+    </div>
+    <div class="funnel-item"><div class="funnel-box">
+      <div class="funnel-icon">📝</div>
+      <div class="funnel-label">${t.fDep}</div>
+      <div class="funnel-num">${d.activeDep}</div>
+      <div class="funnel-sub">Active</div>
+    </div></div>`;
+}
+
+function renderModelCharts(){
+  const models = DATA.june.byModel;
+  const status = DATA.june.byStatus;
+  const sources = DATA.june.bySource;
+  const mkColors = Object.keys(models).map(k=>MODEL_COLORS[k]||'#8b949e');
+
+  destroyChart('chartModel');
+  CHARTS.chartModel = new Chart(document.getElementById('chartModel'),{
+    type:'doughnut',
+    data:{labels:Object.keys(models), datasets:[{data:Object.values(models),backgroundColor:mkColors,borderColor:'#161b22',borderWidth:2}]},
+    options:{responsive:true,cutout:'55%',plugins:{legend:{position:'right',labels:{color:'#8b949e',font:{size:10},padding:8}}}}
+  });
+
+  destroyChart('chartStatus');
+  CHARTS.chartStatus = new Chart(document.getElementById('chartStatus'),{
+    type:'doughnut',
+    data:{labels:Object.keys(status), datasets:[{data:Object.values(status),backgroundColor:['#58a6ff','#bc8cff','#3fb950'],borderColor:'#161b22',borderWidth:2}]},
+    options:{responsive:true,cutout:'55%',plugins:{legend:{position:'right',labels:{color:'#8b949e',font:{size:10},padding:8}}}}
+  });
+
+  const srcLabels = Object.keys(sources);
+  const srcVals = Object.values(sources);
+  const srcColors = ['#e60012','#58a6ff','#d29922','#3fb950','#bc8cff','#ff6e6e'];
+  destroyChart('chartSource');
+  CHARTS.chartSource = new Chart(document.getElementById('chartSource'),{
+    type:'bar',
+    data:{labels:srcLabels.map(l=>l.length>18?l.substring(0,18)+'…':l), datasets:[{data:srcVals,backgroundColor:srcColors,borderRadius:4}]},
+    options:{indexAxis:'y',responsive:true,plugins:{legend:{display:false}},
+      scales:{x:{ticks:{color:'#8b949e'},grid:{color:'rgba(48,54,61,.5)'}},
+              y:{ticks:{color:'#8b949e',font:{size:10}},grid:{display:false}}}}
+  });
+
+  // TD June by model
+  const tdM = DATA.june.tdByModel;
+  const tdColors = Object.keys(tdM).map(k=>MODEL_COLORS[k]||'#8b949e');
+  destroyChart('chartTDModel');
+  CHARTS.chartTDModel = new Chart(document.getElementById('chartTDModel'),{
+    type:'bar',
+    data:{labels:Object.keys(tdM), datasets:[{label:'Lái Thử',data:Object.values(tdM),backgroundColor:tdColors,borderRadius:4}]},
+    options:{responsive:true,plugins:{legend:{display:false}},
+      scales:{x:{ticks:{color:'#8b949e',font:{size:10}},grid:{display:false}},
+              y:{ticks:{color:'#8b949e'},grid:{color:'rgba(48,54,61,.5)'}}}}
+  });
+}
+
+function renderInvBreakdown(){
+  const t = L();
+  const byModel = DATA.june.invByModel;
+  const byProv = DATA.june.invByProv;
+  const total = Object.values(byModel).reduce((a,b)=>a+b,0);
+
+  const modelHtml = `<div style="flex:1;min-width:140px">
+    <div style="font-size:11px;color:var(--muted);margin-bottom:10px;text-transform:uppercase">${t.thModel}</div>
+    ${Object.entries(byModel).map(([m,n])=>`
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <span style="font-size:12px;color:${MODEL_COLORS[m]||'#8b949e'};font-weight:600">${m}</span>
+        <span style="font-size:16px;font-weight:700;color:#fff">${n}</span>
+      </div>
+      <div style="height:4px;background:rgba(255,255,255,.08);border-radius:2px;margin-bottom:6px">
+        <div style="height:4px;width:${(n/total*100).toFixed(0)}%;background:${MODEL_COLORS[m]||'#8b949e'};border-radius:2px"></div>
+      </div>`).join('')}
+  </div>`;
+
+  const provHtml = `<div style="flex:1;min-width:140px">
+    <div style="font-size:11px;color:var(--muted);margin-bottom:10px;text-transform:uppercase">${t.pGL.split('ỉ')[0]}…</div>
+    ${Object.entries(byProv).map(([p,n])=>`
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <span style="font-size:12px;color:var(--muted)">${p}</span>
+        <span style="font-size:16px;font-weight:700;color:#fff">${n}</span>
+      </div>
+      <div style="height:4px;background:rgba(255,255,255,.08);border-radius:2px;margin-bottom:6px">
+        <div style="height:4px;width:${(n/total*100).toFixed(0)}%;background:var(--accent);border-radius:2px"></div>
+      </div>`).join('')}
+  </div>`;
+
+  document.getElementById('inv-breakdown').innerHTML = modelHtml + provHtml;
+}
+
+// ── Section 3: SP ─────────────────────────────────────────────
+function renderSPTable(){
+  const t = L();
+  const rows = DATA.sp.map((sp,i)=>{
+    const crTD = pct(sp.tdQ2,sp.lead);
+    const crInv = pct(sp.inv,sp.lead);
+    const rank = i<3?`<span class="rank-${i+1}">★</span> `:'';
+    return `<tr>
+      <td>${rank}<span class="sp-tag">${sp.short}</span></td>
+      <td>${sp.lead}</td>
+      <td>${sp.tdQ2}</td>
+      <td>${sp.tdJun}</td>
+      <td>${sp.dep}</td>
+      <td><strong style="color:var(--green)">${sp.inv}</strong></td>
+      <td>${crTD}%</td>
+      <td style="font-weight:600;color:${parseFloat(crInv)>3?'var(--green)':parseFloat(crInv)>0?'var(--yellow)':'var(--muted)'}">${crInv}%</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('sp-table-wrap').innerHTML = `<table>
+    <thead><tr>
+      <th>${t.thSP}</th><th>${t.thLead}</th><th>${t.thTDQ2}</th><th>${t.thTDJun}</th>
+      <th>${t.thDep}</th><th>${t.thInv}</th><th>${t.thCRTD}</th><th>${t.thCRInv}</th>
+    </tr></thead><tbody>${rows}</tbody>
+  </table>`;
+}
+
+function renderSPCharts(){
+  const sps = DATA.sp;
+  const labels = sps.map(s=>s.short);
+  const colors = sps.map(s=>s.color);
+
+  destroyChart('chartSPLeadTD');
+  CHARTS.chartSPLeadTD = new Chart(document.getElementById('chartSPLeadTD'),{
+    type:'bar',
+    data:{labels, datasets:[
+      {label:'Lead', data:sps.map(s=>s.lead), backgroundColor:colors.map(c=>c+'99'), borderColor:colors, borderWidth:1},
+      {label:'TD Q2', data:sps.map(s=>s.tdQ2), backgroundColor:'rgba(210,153,34,.6)', borderColor:'#d29922', borderWidth:1}
+    ]},
+    options:{responsive:true,plugins:{legend:{labels:{color:'#8b949e',font:{size:11}}}},
+      scales:{x:{ticks:{color:'#8b949e',font:{size:10}},grid:{display:false}},
+              y:{ticks:{color:'#8b949e'},grid:{color:'rgba(48,54,61,.5)'}}}}
+  });
+
+  const crVals = sps.map(s=>parseFloat(pct(s.inv,s.lead)));
+  destroyChart('chartSPCR');
+  CHARTS.chartSPCR = new Chart(document.getElementById('chartSPCR'),{
+    type:'bar',
+    data:{labels, datasets:[{
+      label:'Lead→HĐ %', data:crVals,
+      backgroundColor:crVals.map(v=>v>3?'rgba(63,185,80,.7)':v>0?'rgba(210,153,34,.7)':'rgba(88,166,255,.3)'),
+      borderRadius:4
+    }]},
+    options:{responsive:true,plugins:{legend:{display:false}},
+      scales:{x:{ticks:{color:'#8b949e',font:{size:10}},grid:{display:false}},
+              y:{ticks:{color:'#8b949e',callback:v=>v+'%'},grid:{color:'rgba(48,54,61,.5)'}}}}
+  });
+}
+
+// ── Section 4: Finance ────────────────────────────────────────
+function renderFinanceKPIs(){
+  const t = L(); const f = DATA.finance;
+  const cards = [
+    {lbl:t.kGia,   val:`${f.totalGia.toLocaleString()}M`, sub:'List price 10 xe', c:'#58a6ff'},
+    {lbl:t.kRecv,  val:`${f.totalRecv.toLocaleString()}M`, sub:`${pct(f.totalRecv,f.totalGia)}% đã thu`, c:'#d29922'},
+    {lbl:t.kLaiGop,val:`${f.laiGop}M`, sub:`${pct(f.laiGop,f.totalGia)}% gross margin`, c:'#bc8cff'},
+    {lbl:t.kLNKD,  val:`${fmt(f.lnKD)}M`, sub:`${pct(f.lnKD,f.totalGia)}% / giá xe`, c:f.lnKD>=0?'#3fb950':'#f85149'},
+    {lbl:t.kLNTA,  val:`${fmt(f.lnTA)}M`, sub:`(+TA: ${f.taSupport}M)`, c:'#e60012'}
+  ];
+  document.getElementById('finance-kpis').innerHTML = cards.map(c=>`
+    <div class="kpi-card" style="--accent-c:${c.c}">
+      <div class="kpi-label">${c.lbl}</div>
+      <div class="kpi-value" style="font-size:22px">${c.val}</div>
+      <div class="kpi-sub">${c.sub}</div>
+    </div>`).join('');
+}
+
+function renderWaterfall(){
+  const t = L(); const f = DATA.finance;
+  const max = f.totalGia;
+  const steps = [
+    {lbl:t.wfGia,  val:f.totalGia,  color:'#58a6ff', pct:100},
+    {lbl:t.wfGV,   val:-f.giaVon,   color:'#f85149', pct:(f.giaVon/max*100).toFixed(0)},
+    {lbl:t.wfLG,   val:f.laiGop,    color:'#bc8cff', pct:(f.laiGop/max*100).toFixed(0)},
+    {lbl:t.wfCP,   val:-f.chiPhiBH, color:'#f85149', pct:(f.chiPhiBH/max*100).toFixed(0)},
+    {lbl:t.wfLNKD, val:f.lnKD,      color:f.lnKD>=0?'#3fb950':'#f85149', pct:Math.abs(f.lnKD/max*100).toFixed(0)},
+    {lbl:t.wfTA,   val:f.taSupport,  color:'#d29922', pct:(f.taSupport/max*100).toFixed(0)},
+    {lbl:t.wfLNTA, val:f.lnTA,      color:'#e60012', pct:(f.lnTA/max*100).toFixed(0)}
+  ];
+  document.getElementById('wf-chart').innerHTML = steps.map(s=>`
+    <div class="wf-bar">
+      <div class="wf-label">${s.lbl}</div>
+      <div class="wf-track"><div class="wf-fill" style="width:${s.pct}%;background:${s.color}">${Math.abs(s.val)>50?fmtM(Math.abs(s.val))+'M':''}</div></div>
+      <div class="wf-val" style="color:${s.val<0?'var(--red)':'var(--text)'}">${s.val<0?'-':''}${fmtM(Math.abs(s.val))}M</div>
+    </div>`).join('');
+}
+
+function renderPayChart(){
+  const t = L(); const f = DATA.finance;
+  destroyChart('chartPayMethod');
+  CHARTS.chartPayMethod = new Chart(document.getElementById('chartPayMethod'),{
+    type:'doughnut',
+    data:{labels:[t.payDirect, t.payLoan],
+          datasets:[{data:[f.payMethod.traThang, f.payMethod.vay],
+                     backgroundColor:['rgba(63,185,80,.7)','rgba(88,166,255,.7)'],
+                     borderColor:['#3fb950','#58a6ff'],borderWidth:2}]},
+    options:{responsive:true,cutout:'60%',
+      plugins:{legend:{position:'bottom',labels:{color:'#8b949e',font:{size:11}}}}}
+  });
+  document.getElementById('pay-detail').innerHTML = `
+    <div style="display:flex;gap:12px;font-size:12px;justify-content:center">
+      <div style="text-align:center"><div style="color:var(--green);font-weight:700;font-size:18px">${f.payMethod.traThang}</div><div style="color:var(--muted)">${t.payDirect}</div></div>
+      <div style="text-align:center"><div style="color:var(--blue);font-weight:700;font-size:18px">${f.payMethod.vay}</div><div style="color:var(--muted)">${t.payLoan}</div></div>
+    </div>`;
+}
+
+function renderDealTable(){
+  const t = L();
+  const rows = DATA.deals.map((d,i)=>{
+    const isGiao = d.status==='Giao xe';
+    const payClass = d.pay==='Trả thẳng'?'badge-pay-direct':'badge-pay-loan';
+    const lnKDColor = d.lnKD>=0?'var(--green)':'var(--red)';
+    const lnTAColor = d.lnTA>=0?'var(--green)':'var(--red)';
+    return `<tr>
+      <td style="color:var(--muted)">${i+1}</td>
+      <td><span class="sp-tag">${d.short}</span></td>
+      <td><span class="model-tag">${d.model.replace('BYD ','')}</span></td>
+      <td><span class="badge ${payClass}">${d.pay==='Trả thẳng'?t.payDirect:t.payLoan}</span></td>
+      <td class="num-neutral">${d.gia.toLocaleString()}</td>
+      <td class="num-neutral">${d.recv.toLocaleString()}</td>
+      <td style="color:${lnKDColor};font-weight:600">${fmt(d.lnKD)}</td>
+      <td style="color:${lnTAColor};font-weight:700">${fmt(d.lnTA)}</td>
+      <td><span class="status-pill ${isGiao?'status-giao':'status-hd'}">${d.status}</span></td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('deal-table').innerHTML = `<table>
+    <thead><tr>
+      <th>#</th><th>${t.thSP}</th><th>${t.thModel}</th><th>${t.thPay}</th>
+      <th>${t.thGia}</th><th>${t.thRecv}</th><th>${t.thLNKD}</th><th>${t.thLNTA}</th><th>Status</th>
+    </tr></thead><tbody>${rows}</tbody>
+  </table>`;
+}
+
+// ── Section 5: SP Profit ──────────────────────────────────────
+function renderSPProfitCards(){
+  const t = L();
+  const totalLNTA = DATA.spProfit.reduce((s,sp)=>s+sp.lnTA,0);
+  document.getElementById('sp-profit-cards').innerHTML = DATA.spProfit.map((sp,i)=>{
+    const contrib = (sp.lnTA/totalLNTA*100).toFixed(1);
+    const ranks = ['🥇','🥈','🥉','🏅'];
+    return `<div class="sp-profit-card" style="border-color:${sp.color}55">
+      <div style="position:absolute;top:12px;right:12px;font-size:18px">${ranks[i]||''}</div>
+      <div class="sp-name">${sp.short}</div>
+      <div class="sp-inv-count">${sp.inv}${t.invCount}</div>
+      <div class="sp-profit-row">
+        <span class="sp-profit-row-label">${t.kLaiGop}</span>
+        <span class="sp-profit-row-val" style="color:var(--blue)">${fmtM(sp.laiGop)}M</span>
+      </div>
+      <div class="sp-profit-row">
+        <span class="sp-profit-row-label">${t.kLNKD}</span>
+        <span class="sp-profit-row-val" style="color:${sp.lnKD>=0?'var(--green)':'var(--red)'}">${fmtM(sp.lnKD)}M</span>
+      </div>
+      <div class="sp-profit-row" style="border-top:1px solid var(--border);padding-top:8px;margin-top:4px">
+        <span class="sp-profit-row-label" style="font-weight:600">${t.kLNTA}</span>
+        <span class="sp-profit-row-val" style="color:${sp.color};font-size:18px">${fmtM(sp.lnTA)}M</span>
+      </div>
+      <div style="margin-top:8px;font-size:10px;color:var(--muted)">Đóng góp: <strong style="color:${sp.color}">${contrib}%</strong></div>
+    </div>`;
+  }).join('');
+}
+
+function renderSPProfitCharts(){
+  const t = L();
+  const sps = DATA.spProfit;
+  const labels = sps.map(s=>s.short);
+  destroyChart('chartSPProfit');
+  CHARTS.chartSPProfit = new Chart(document.getElementById('chartSPProfit'),{
+    type:'bar',
+    data:{labels, datasets:[
+      {label:t.kLNKD, data:sps.map(s=>s.lnKD), backgroundColor:'rgba(88,166,255,.6)', borderColor:'#58a6ff', borderWidth:1},
+      {label:t.kLNTA, data:sps.map(s=>s.lnTA), backgroundColor:sps.map(s=>s.color+'99'), borderColor:sps.map(s=>s.color), borderWidth:1}
+    ]},
+    options:{responsive:true,plugins:{legend:{labels:{color:'#8b949e',font:{size:11}}}},
+      scales:{x:{ticks:{color:'#8b949e'},grid:{display:false}},
+              y:{ticks:{color:'#8b949e',callback:v=>v+'M'},grid:{color:'rgba(48,54,61,.5)'}}}}
+  });
+
+  // Contribution bars
+  const total = sps.reduce((s,sp)=>s+sp.lnTA,0);
+  document.getElementById('contrib-bars').innerHTML = sps.map(sp=>{
+    const w = (sp.lnTA/total*100).toFixed(1);
+    return `<div class="contrib-row">
+      <div class="contrib-sp" style="color:${sp.color}">${sp.short}</div>
+      <div class="contrib-bars">
+        <div class="contrib-bar" style="width:${w}%;background:${sp.color}">${w}%</div>
+        <div style="font-size:10px;color:var(--muted)">${fmtM(sp.lnTA)}M VND</div>
+      </div>
+      <div class="contrib-pct" style="color:${sp.color}">${w}%</div>
+    </div>`;
+  }).join('');
+}
+
+function renderSPFinTable(){
+  const t = L();
+  const rows = DATA.spProfit.map((sp,i)=>{
+    const lnKDColor = sp.lnKD>=0?'var(--green)':'var(--red)';
+    return `<tr>
+      <td><span style="color:${sp.color};font-weight:700">${sp.short}</span></td>
+      <td>${sp.inv}</td>
+      <td class="num-neutral" style="color:var(--blue)">${fmtM(sp.laiGop)}</td>
+      <td class="num-neutral">${fmtM(sp.chiPhi)}</td>
+      <td style="font-weight:600;color:${lnKDColor}">${fmtM(sp.lnKD)}</td>
+      <td style="font-weight:700;color:${sp.color};font-size:15px">${fmtM(sp.lnTA)}</td>
+    </tr>`;
+  }).join('');
+  const totLaiGop = DATA.spProfit.reduce((s,sp)=>s+sp.laiGop,0);
+  const totChiPhi = DATA.spProfit.reduce((s,sp)=>s+sp.chiPhi,0);
+  const totLNKD = DATA.spProfit.reduce((s,sp)=>s+sp.lnKD,0);
+  const totLNTA = DATA.spProfit.reduce((s,sp)=>s+sp.lnTA,0);
+  document.getElementById('sp-fin-table').innerHTML = `<table>
+    <thead><tr>
+      <th>${t.thSP}</th><th>${t.thInv}</th><th>${t.thLaiGopF}</th><th>${t.thChiPhiF}</th><th>${t.thLNKD}</th><th>${t.thLNTA}</th>
+    </tr></thead>
+    <tbody>${rows}
+    <tr style="background:var(--card2);font-weight:700">
+      <td>${t.total}</td><td>10</td>
+      <td style="color:var(--blue)">${fmtM(totLaiGop)}</td>
+      <td>${fmtM(totChiPhi)}</td>
+      <td style="color:${totLNKD>=0?'var(--green)':'var(--red)'}">${fmtM(totLNKD)}</td>
+      <td style="color:var(--accent);font-size:15px">${fmtM(totLNTA)}</td>
+    </tr>
+    </tbody>
+  </table>`;
+}
+
+// ── Lang switch ───────────────────────────────────────────────
+function setLang(lang){
+  LANG = lang;
+  document.querySelectorAll('.lang-btn').forEach(b=>{
+    b.classList.toggle('active', b.textContent.toLowerCase().includes(lang));
+  });
+  renderAll();
+}
+
+// ── Nav scroll highlight ──────────────────────────────────────
+function scrollTo(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+const sectionIds = ['s1','s2','s3','s4','s5'];
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const id = e.target.id;
+      document.querySelectorAll('.nav-btn').forEach((b,i)=>{
+        b.classList.toggle('active', sectionIds[i]===id);
+      });
+    }
+  });
+},{threshold:0.3});
+sectionIds.forEach(id=>{ const el=document.getElementById(id); if(el) observer.observe(el); });
+
+// ── Boot ──────────────────────────────────────────────────────
+Chart.defaults.color = '#8b949e';
+Chart.defaults.borderColor = 'rgba(48,54,61,.5)';
+renderAll();
+</script>
+</body>
+</html>
